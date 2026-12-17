@@ -1,0 +1,27 @@
+--- a/device/noise-protocol.go
++++ b/device/noise-protocol.go
+@@ -9,6 +9,7 @@
+ 	"crypto/rand"
+ 	"errors"
+ 	"fmt"
++	"os"
+ 	"sync"
+ 	"time"
+ 
+@@ -174,7 +175,15 @@
+  */
+ func init() {
+ 	InitialChainKey = blake2s.Sum256([]byte(NoiseConstruction))
+-	mixHash(&InitialHash, &InitialChainKey, []byte(WGIdentifier))
++	identifier := WGIdentifier
++	switch os.Getenv("VEXEL_WG_PROTOCOL") {
++	case "", "0":
++	case "1":
++		identifier = "VexelWG v1"
++	default:
++		panic("unsupported VEXEL_WG_PROTOCOL")
++	}
++	mixHash(&InitialHash, &InitialChainKey, []byte(identifier))
+ }
+ 
+ func (device *Device) CreateMessageInitiation(peer *Peer) (*MessageInitiation, error) {

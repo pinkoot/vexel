@@ -1,5 +1,10 @@
 #include "languageUiController.h"
 
+#if defined(Q_OS_WIN)
+#include <QCoreApplication>
+#include <QUrl>
+#endif
+
 LanguageUiController::LanguageUiController(SettingsController *settingsController, LanguageModel *languageModel, QObject *parent)
     : QObject(parent), m_settingsController(settingsController), m_languageModel(languageModel)
 {
@@ -77,22 +82,17 @@ LanguageSettings::AvailableLanguageEnum LanguageUiController::getSystemLanguageE
 
 QString LanguageUiController::getCurrentSiteUrl(const QString &path) const
 {
-    const QString utm("utm_source=app&utm_campaign=amnezia_hello");
-    auto locale = m_settingsController->getAppLanguage();
-    if (locale.language() == QLocale::Russian) {
-        const QString mirror("https://storage.googleapis.com/amnezia/amnezia.org");
-        return path.isEmpty() ? QString("%1?%2").arg(mirror, utm) : QString("%1?m-path=%2&%3").arg(mirror, path, utm);
-    }
-    return path.isEmpty() ? QString("https://amnezia.org?%1").arg(utm) : QString("https://amnezia.org/%1?%2").arg(path, utm);
+    return getCurrentDocsUrl(path);
 }
 
 QString LanguageUiController::getCurrentDocsUrl(const QString &path) const
 {
-    auto locale = m_settingsController->getAppLanguage();
-    if (locale.language() == QLocale::Russian) {
-        return "https://storage.googleapis.com/amnezia/docs" + (path.isEmpty() ? "" : (QString("?m-path=/%1").arg(path)));
-    }
-    return QString("https://docs.amnezia.org") + (path.isEmpty() ? "" : (QString("/%1").arg(path)));
+    Q_UNUSED(path);
+#if defined(Q_OS_WIN)
+    return QUrl::fromLocalFile(QCoreApplication::applicationDirPath() + QStringLiteral("/README.html")).toString();
+#else
+    return QStringLiteral("file:///usr/share/doc/vexel-vpn/README.html");
+#endif
 }
 
 QString LanguageUiController::getCurrentHostUrl(const QString &path) const

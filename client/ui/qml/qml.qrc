@@ -11,6 +11,9 @@
         <file>Components/UpdateSupportDrawer.qml</file>
         <file>Components/PromoBanner.qml</file>
         <file>Components/ConnectButton.qml</file>
+        <file>Components/VexelLogo.qml</file>
+        <file>Components/SettingsLanguageCard.qml</file>
+        <file>Components/SettingsTile.qml</file>
         <file>Components/CountryListStickyHeader.qml</file>
         <file>Components/CountrySearchRow.qml</file>
         <file>Components/CountrySectionHeader.qml</file>

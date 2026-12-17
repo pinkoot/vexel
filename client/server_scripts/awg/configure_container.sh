@@ -11,6 +11,7 @@ echo $WIREGUARD_PSK > /opt/amnezia/awg/wireguard_psk.key
 
 cat > /opt/amnezia/awg/awg0.conf <<EOF
 [Interface]
+# VexelWG = $VEXEL_WG_VERSION
 PrivateKey = $WIREGUARD_SERVER_PRIVATE_KEY
 Address = $AWG_SUBNET_IP/$WIREGUARD_SUBNET_CIDR
 ListenPort = $AWG_SERVER_PORT

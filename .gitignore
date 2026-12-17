@@ -147,3 +147,9 @@ DeveloperIdApplicationCertificate.p12
 DeveloperIdInstallerCertificate.p12
 
 gwenv.sh
+
+!packaging/build-deb.sh
+!packaging/build-android.sh
+!packaging/build-windows.sh
+!vexelwg/build-android-tunnel.sh
+!vexelwg/build-windows-tunnel.sh

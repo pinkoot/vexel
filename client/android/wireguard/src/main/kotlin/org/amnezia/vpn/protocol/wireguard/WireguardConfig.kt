@@ -15,6 +15,7 @@ open class WireguardConfig protected constructor(
     val preSharedKeyHex: String?,
     val privateKeyHex: String,
     val useProtocolExtension: Boolean,
+    val vexelWg: Boolean,
     val jc: Int?,
     val jmin: Int?,
     val jmax: Int?,
@@ -50,6 +51,7 @@ open class WireguardConfig protected constructor(
         builder.preSharedKeyHex,
         builder.privateKeyHex,
         builder.useProtocolExtension,
+        builder.vexelWg,
         builder.jc,
         builder.jmin,
         builder.jmax,
@@ -78,6 +80,7 @@ open class WireguardConfig protected constructor(
     )
 
     fun toWgUserspaceString(): String = with(StringBuilder()) {
+        if (vexelWg) appendLine("vexelwg=1")
         appendDeviceLine(this)
         appendLine("replace_peers=true")
         appendPeerLine(this)
@@ -159,6 +162,7 @@ open class WireguardConfig protected constructor(
         override var mtu: Int = WIREGUARD_DEFAULT_MTU
 
         internal var useProtocolExtension: Boolean = false
+        internal var vexelWg: Boolean = false
 
         internal var jc: Int? = null
         internal var jmin: Int? = null
@@ -197,6 +201,8 @@ open class WireguardConfig protected constructor(
         fun setPrivateKeyHex(privateKeyHex: String) = apply { this.privateKeyHex = privateKeyHex }
 
         fun setUseProtocolExtension(useProtocolExtension: Boolean) = apply { this.useProtocolExtension = useProtocolExtension }
+
+        fun setVexelWg(vexelWg: Boolean) = apply { this.vexelWg = vexelWg }
 
         fun setJc(jc: Int) = apply { this.jc = jc }
         fun setJmin(jmin: Int) = apply { this.jmin = jmin }

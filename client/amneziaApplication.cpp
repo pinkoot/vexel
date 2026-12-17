@@ -23,6 +23,7 @@
 #include "logger.h"
 #include "ui/controllers/qml/pageController.h"
 #include "ui/models/installedAppsModel.h"
+#include "ui/models/languageModel.h"
 #include "ui/utils/mtProxyPublicHostInput.h"
 #include "version.h"
 #include "core/utils/appUiConfig.h"
@@ -46,6 +47,7 @@ AmneziaApplication::AmneziaApplication(int &argc, char *argv[]) : AMNEZIA_BASE_C
       m_optImport   ({QStringLiteral("import")}, QStringLiteral("Import configuration from data string"), QStringLiteral("data"))
 {
     setDesktopFileName(QStringLiteral(APPLICATION_NAME));
+    setWindowIcon(QIcon(QStringLiteral(":/images/vexel.svg")));
     setQuitOnLastWindowClosed(false);
 
     // Fix config file permissions
@@ -256,6 +258,7 @@ void AmneziaApplication::registerTypes()
     amnezia::declareQmlProtocolEnum();
     Vpn::declareQmlVpnConnectionStateEnum();
     PageLoader::declareQmlPageEnum();
+    LanguageSettings::declareQmlAvailableLanguageEnum();
     UpdateState::declareQmlUpdateStateEnum();
 }
 

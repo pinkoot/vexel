@@ -54,9 +54,9 @@ private:
     QAction* m_statusLabel = nullptr;    
     QAction* m_separator = nullptr;
 
-    const QString ConnectedTrayIconName = "active.png";
-    const QString DisconnectedTrayIconName = "default.png";
-    const QString ErrorTrayIconName = "error.png";
+    const QString ConnectedTrayIconName = "vexel-connected.svg";
+    const QString DisconnectedTrayIconName = "vexel-disconnected.svg";
+    const QString ErrorTrayIconName = "vexel-error.svg";
     QString  websiteUrl = "https://amnezia.org";
 };
 

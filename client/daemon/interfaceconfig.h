@@ -59,6 +59,7 @@ class InterfaceConfig {
   QString m_transportPacketMagicHeader;
   QMap<QString, QString> m_specialJunk;
 
+  bool m_vexelWg = false;
   QString m_headerProtectionKey;
   QString m_contentPaddingAddition;
   QString m_rekeyAfterTime;

@@ -5,6 +5,8 @@
 #include <QCoreApplication>
 #include <QDebug>
 #include <QEventLoop>
+#include <QFile>
+#include <QFileInfo>
 #include <QFutureWatcher>
 #include <QRegularExpression>
 #include <QThread>
@@ -624,7 +626,53 @@ ErrorCode InstallController::buildContainerWorker(const ServerCredentials &crede
         return errorCode;
     }
 
-    errorCode = sshSession.uploadFileToHost(credentials, amnezia::scriptData(ProtocolScriptType::dockerfile, container).toUtf8(), dockerfilePath);
+    QByteArray dockerfile = amnezia::scriptData(ProtocolScriptType::dockerfile, container).toUtf8();
+    const auto *awg = config.getAwgProtocolConfig();
+    if (awg && awg->serverConfig.vexelWgVersion == QStringLiteral("1")) {
+        QString machine;
+        auto collectArchitecture = [&machine](const QString &data, libssh::Client &) {
+            machine += data;
+            return ErrorCode::NoError;
+        };
+        errorCode = sshSession.runScript(credentials, QStringLiteral("uname -m"), collectArchitecture);
+        if (errorCode != ErrorCode::NoError) {
+            return errorCode;
+        }
+
+        if (machine.trimmed() != QStringLiteral("x86_64")) {
+            return ErrorCode::NotSupportedOnThisPlatform;
+        }
+
+#ifdef Q_OS_ANDROID
+        QFile engine(QStringLiteral(":/server-engines/vexelwg-linux-amd64"));
+#else
+        QFile engine(QCoreApplication::applicationDirPath() + QStringLiteral("/vexelwg-linux-amd64"));
+#endif
+        if (!engine.open(QIODevice::ReadOnly)) {
+            return ErrorCode::InternalError;
+        }
+        const QByteArray executable = engine.readAll();
+        if (executable.isEmpty() || engine.error() != QFileDevice::NoError) {
+            return ErrorCode::InternalError;
+        }
+        const QString enginePath = QFileInfo(dockerfilePath).path() + QStringLiteral("/vexelwg");
+        errorCode = sshSession.uploadFileToHost(credentials, executable, enginePath);
+        if (errorCode != ErrorCode::NoError) {
+            return errorCode;
+        }
+        dockerfile.replace("FROM amneziavpn/amneziawg-go:latest", "FROM amneziavpn/amneziawg-go@sha256:90f2b73334ea4e5baa5e318f5797f06bfb1dd7e8627ef50ad50cdf06a381e9c9");
+        dockerfile += R"DOCKER(
+COPY vexelwg /usr/local/bin/vexelwg
+RUN chmod 755 /usr/local/bin/vexelwg \
+    && quick="$(command -v awg-quick)" \
+    && grep -Fxq 'add_if() {' "$quick" \
+    && sed -i '/^add_if() {$/,/^}$/c\add_if() { cmd /usr/local/bin/vexelwg "$INTERFACE"; }' "$quick" \
+    && bash -n "$quick"
+ENV VEXEL_WG_PROTOCOL=1
+)DOCKER";
+    }
+
+    errorCode = sshSession.uploadFileToHost(credentials, dockerfile, dockerfilePath);
     if (errorCode != ErrorCode::NoError) {
         return errorCode;
     }
@@ -750,11 +798,29 @@ ErrorCode InstallController::startupContainerWorker(const ServerCredentials &cre
     if (e)
         return e;
 
-    return sshSession.runScript(
+    const auto *awg = config.getAwgProtocolConfig();
+    e = sshSession.runScript(
             credentials,
             sshSession.replaceVars("sudo docker exec -d $CONTAINER_NAME sh -c \"chmod a+x /opt/amnezia/start.sh && "
                                             "/opt/amnezia/start.sh\"",
                                             baseVars));
+    if (e != ErrorCode::NoError || !awg || awg->serverConfig.vexelWgVersion != QStringLiteral("1")) {
+        return e;
+    }
+
+    QString ready;
+    auto collect = [&ready](const QString &data, libssh::Client &) {
+        ready += data;
+        return ErrorCode::NoError;
+    };
+    e = sshSession.runScript(credentials, sshSession.replaceVars(QStringLiteral(
+            "for i in 1 2 3 4 5 6 7 8 9 10; do "
+            "if sudo docker exec $CONTAINER_NAME awg show awg0 listen-port >/dev/null 2>&1; "
+            "then echo vexelwg-ready; break; fi; sleep 1; done"), baseVars), collect);
+    if (e != ErrorCode::NoError) {
+        return e;
+    }
+    return ready.trimmed() == QStringLiteral("vexelwg-ready") ? ErrorCode::NoError : ErrorCode::InternalError;
 }
 
 ErrorCode InstallController::readXrayStateBeforeVolumeMigration(const ServerCredentials &credentials,

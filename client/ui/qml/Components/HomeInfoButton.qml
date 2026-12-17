@@ -16,6 +16,7 @@ AbstractButton {
     property int leftImageWidth: 24
     property int leftImageHeight: 24
     property string rightImageSource
+    property bool framed: false
     property bool largeText: false
     property int maximumLineCount: 1
 
@@ -32,9 +33,9 @@ AbstractButton {
 
     background: Rectangle {
         radius: 16
-        color: root.enabled && (root.hovered || root.down) ? AmneziaStyle.color.bgStateLayer : AmneziaStyle.color.transparent
-        border.width: root.enabled && root.down ? 1 : 0
-        border.color: AmneziaStyle.color.borderEmphasis
+        color: root.enabled && (root.hovered || root.down) ? AmneziaStyle.color.bgStateLayer : (root.framed ? AmneziaStyle.color.bgSurface : AmneziaStyle.color.transparent)
+        border.width: root.framed || (root.enabled && root.down) ? 1 : 0
+        border.color: root.down ? AmneziaStyle.color.borderEmphasis : AmneziaStyle.color.borderFaint
 
         Behavior on color {
             ColorAnimation { duration: 150 }
@@ -54,7 +55,7 @@ AbstractButton {
             id: row
 
             anchors.centerIn: parent
-            width: Math.min(implicitWidth, parent.width)
+            width: root.framed ? parent.width : Math.min(implicitWidth, parent.width)
 
             spacing: 8
 
@@ -83,10 +84,10 @@ AbstractButton {
 
                 visible: root.largeText
                 text: root.text
-                color: AmneziaStyle.color.textTertiary
+                color: root.framed ? AmneziaStyle.color.textPrimary : AmneziaStyle.color.textTertiary
                 maximumLineCount: root.maximumLineCount
                 elide: Text.ElideRight
-                horizontalAlignment: Text.AlignHCenter
+                horizontalAlignment: root.framed ? Text.AlignLeft : Text.AlignHCenter
             }
 
             SmallTextType {
@@ -96,7 +97,7 @@ AbstractButton {
                 text: root.text
                 maximumLineCount: root.maximumLineCount
                 elide: Text.ElideRight
-                horizontalAlignment: Text.AlignHCenter
+                horizontalAlignment: root.framed ? Text.AlignLeft : Text.AlignHCenter
             }
 
             IconImage {

@@ -39,7 +39,9 @@ int IpcServer::createPrivilegedProcess()
 
     ProcessDescriptor pd(this);
 
+#ifndef Q_OS_WIN
     pd.localServer->setSocketOptions(QLocalServer::WorldAccessOption);
+#endif
 
     if (!pd.localServer->listen(amnezia::getIpcProcessUrl(m_localpid))) {
         qDebug() << QString("Unable to start the server: %1.").arg(pd.localServer->errorString());

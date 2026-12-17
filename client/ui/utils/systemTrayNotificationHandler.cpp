@@ -23,7 +23,7 @@ SystemTrayNotificationHandler::SystemTrayNotificationHandler(QObject* parent) :
     , m_systemTrayIcon(parent)
 #endif
 {
-    m_trayActionShow =  m_menu.addAction(QIcon(":/images/tray/application.png"), tr("Show") + " " + APPLICATION_NAME, this, [this](){
+    m_trayActionShow =  m_menu.addAction(QIcon(":/images/vexel.svg"), tr("Show") + " " + APPLICATION_NAME, this, [this](){
         emit raiseRequested();
     });
     m_menu.addSeparator();
@@ -32,7 +32,7 @@ SystemTrayNotificationHandler::SystemTrayNotificationHandler(QObject* parent) :
 
     m_menu.addSeparator();
 
-    m_trayActionVisitWebSite = m_menu.addAction(QIcon(":/images/tray/link.png"), tr("Visit Website"), [&](){
+    m_trayActionVisitWebSite = m_menu.addAction(QIcon(":/images/tray/link.png"), tr("Documentation"), [&](){
         QDesktopServices::openUrl(QUrl(websiteUrl));
     });
 
@@ -75,7 +75,7 @@ void SystemTrayNotificationHandler::onTranslationsUpdated()
     m_trayActionShow->setText(tr("Show") + " " + APPLICATION_NAME);
     m_trayActionConnect->setText(tr("Connect"));
     m_trayActionDisconnect->setText(tr("Disconnect"));
-    m_trayActionVisitWebSite->setText(tr("Visit Website"));
+    m_trayActionVisitWebSite->setText(tr("Documentation"));
     m_trayActionQuit->setText(tr("Quit")+ " " + APPLICATION_NAME);
 }
 
@@ -90,7 +90,6 @@ void SystemTrayNotificationHandler::setTrayIcon(const QString &iconPath)
     m_statusIcon->setIcon(iconPath);
 #else
     QIcon trayIconMask(QPixmap(iconPath).scaled(128,128));
-    trayIconMask.setIsMask(true);
     m_systemTrayIcon.setIcon(trayIconMask);
 #endif
 }
@@ -169,7 +168,7 @@ void SystemTrayNotificationHandler::notify(NotificationHandler::Message type,
   Q_UNUSED(timerMsec);
   m_statusIcon->showMessage(title, message);
 #else
-  QIcon icon(ConnectedTrayIconName);
+  QIcon icon(QStringLiteral(":/images/tray/") + ConnectedTrayIconName);
   m_systemTrayIcon.showMessage(title, message, icon, timerMsec);
 #endif
 }

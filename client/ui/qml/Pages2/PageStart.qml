@@ -96,6 +96,7 @@ PageType {
 
             var pageName = tabBarStackView.currentItem.objectName
             if ((pageName === PageController.getPagePath(PageEnum.PageShare)) ||
+                    (pageName === PageController.getPagePath(PageEnum.PageSettingsServersList)) ||
                     (pageName === PageController.getPagePath(PageEnum.PageSettings)) ||
                     (pageName === PageController.getPagePath(PageEnum.PageSetupWizardConfigSource))) {
                 PageController.goToPageHome()
@@ -313,7 +314,7 @@ PageType {
         TabBarButtonType {
             id: homeTabButton
 
-            text: qsTr("Home")
+            text: "VPN"
             icon.source: "qrc:/images/controls/home.svg"
 
             onClicked: {
@@ -323,27 +324,10 @@ PageType {
         }
 
         TabBarButtonType {
-            id: shareTabButton
+            text: qsTranslate("PageHome", "Servers")
+            icon.source: "qrc:/images/controls/server.svg"
 
-            Connections {
-                target: ServersModel
-
-                function onModelReset() {
-                    if (!SettingsController.isOnTv()) {
-                        var hasServerWithWriteAccess = ServersUiController.hasServerWithWriteAccess()
-                        shareTabButton.visible = hasServerWithWriteAccess
-                    }
-                }
-            }
-
-            visible: !SettingsController.isOnTv() && ServersUiController.hasServerWithWriteAccess()
-
-            text: qsTr("Share")
-            icon.source: "qrc:/images/controls/share-2.svg"
-
-            onClicked: {
-                tabBarStackView.goToTabBarPage(PageEnum.PageShare)
-            }
+            onClicked: tabBarStackView.goToTabBarPage(PageEnum.PageSettingsServersList)
         }
 
         TabBarButtonType {
@@ -355,17 +339,6 @@ PageType {
 
             onClicked: {
                 tabBarStackView.goToTabBarPage(PageEnum.PageSettings)
-            }
-        }
-
-        TabBarButtonType {
-            id: plusTabButton
-
-            text: qsTr("Add")
-            icon.source: "qrc:/images/controls/plus.svg"
-
-            onClicked: {
-                tabBarStackView.goToTabBarPage(PageEnum.PageSetupWizardConfigSource)
             }
         }
     }

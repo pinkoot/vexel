@@ -1,0 +1,16 @@
+Vexel VPN 0.2.1 — modified version, 2026-12-15
+
+Vexel includes code from AmneziaVPN and its contributors.
+Upstream source: https://github.com/amnezia-vpn/amnezia-client
+Upstream revision: b87c2c415072bb40be8fd2fdbd1e1e5eaddcbaea
+
+The Vexel changes include product branding, Linux packaging and service
+configuration, and the VexelWG handshake domain.
+The modified source and build scripts are in the accompanying Vexel workspace.
+
+This work is distributed under GNU GPL version 3, without warranty.
+See copyright and THIRD_PARTY_LICENSES.md in this directory.
+
+The bundled VexelWG engine includes the MIT-licensed amneziawg-go
+implementation. See vexelwg-LICENSE and vexelwg/handshake.patch in
+the accompanying workspace for the upstream notice and our changes.

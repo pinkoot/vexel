@@ -101,6 +101,7 @@ ProtocolConfig AwgConfigurator::createConfig(const ServerCredentials &credential
     newClientConfig.cookieReplyPacketJunkSize = configMap.value(configKey::cookieReplyPacketJunkSize);
     newClientConfig.transportPacketJunkSize = configMap.value(configKey::transportPacketJunkSize);
 
+    newClientConfig.vexelWgVersion = configMap.value(QStringLiteral("# VexelWG"));
     newClientConfig.headerProtectionKey = configMap.value(configKey::headerProtectionKey);
     newClientConfig.contentPaddingAddition = configMap.value(configKey::contentPaddingAddition);
     newClientConfig.rekeyAfterTime = configMap.value(configKey::rekeyAfterTime);

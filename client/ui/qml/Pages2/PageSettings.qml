@@ -1,12 +1,11 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Dialogs
 
 import PageEnum 1.0
 import Style 1.0
 
-import "./"
+import "../Components"
 import "../Controls2"
 import "../Controls2/TextTypes"
 import "../Config"
@@ -30,136 +29,133 @@ PageType {
     }
 
     FlickableType {
-        id: flickable
-
         anchors.top: parent.top
 
-        contentHeight: content.implicitHeight
+        contentHeight: content.implicitHeight + content.y + 24
 
         ColumnLayout {
             id: content
 
-            anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
+            anchors.leftMargin: 20
+            anchors.rightMargin: 20
+            y: 24 + PageController.safeAreaTopMargin
 
-            spacing: 0
+            spacing: 16
 
-            NavigationBarType {
+            RowLayout {
                 Layout.fillWidth: true
 
-                title: qsTr("Settings")
-            }
+                H2TextType {
+                    Layout.fillWidth: true
 
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
+                    text: qsTr("Settings")
+                    font.pixelSize: 28
+                    font.weight: 600
+                }
 
-                text: qsTr("Servers")
-                icon.source: "qrc:/images/controls/server.svg"
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                onClicked: PageController.goToPage(PageEnum.PageSettingsServersList)
-            }
-
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                text: qsTr("Connection")
-                icon.source: "qrc:/images/controls/radio.svg"
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                onClicked: PageController.goToPage(PageEnum.PageSettingsConnection)
-            }
-
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                text: qsTr("Application")
-                icon.source: "qrc:/images/controls/app.svg"
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                onClicked: PageController.goToPage(PageEnum.PageSettingsApplication)
-            }
-
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                visible: ServersUiController.hasServersFromGatewayApi
-
-                text: qsTr("News & Notifications")
-                icon.source: "qrc:/images/controls/news.svg"
-                showIconBadge: NewsModel.hasUnread && SettingsController.isNewsNotificationsEnabled()
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                onClicked: {
-                    PageController.showBusyIndicator(true)
-                    ApiNewsController.fetchNews(true)
-                    PageController.goToPage(PageEnum.PageSettingsNewsNotifications)
+                VexelLogo {
+                    Layout.preferredWidth: 76
+                    Layout.preferredHeight: 26
                 }
             }
 
-            ListItemType {
+            SettingsLanguageCard {
                 Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                text: qsTr("Backup")
-                icon.source: "qrc:/images/controls/save.svg"
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                onClicked: PageController.goToPage(PageEnum.PageSettingsBackup)
             }
 
-            ListItemType {
+            GridLayout {
                 Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
 
-                text: qsTr("About AmneziaVPN")
-                icon.source: "qrc:/images/controls/amnezia.svg"
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
+                columns: width >= 292 ? 2 : 1
+                uniformCellWidths: true
+                columnSpacing: 10
+                rowSpacing: 10
 
-                onClicked: PageController.goToPage(PageEnum.PageSettingsAbout)
+                SettingsTile {
+                    Layout.fillWidth: true
+
+                    text: qsTr("Servers")
+                    icon.source: "qrc:/images/controls/server.svg"
+
+                    onClicked: PageController.goToPage(PageEnum.PageSettingsServersList)
+                }
+
+                SettingsTile {
+                    Layout.fillWidth: true
+
+                    text: qsTr("Connection")
+                    icon.source: "qrc:/images/controls/radio.svg"
+
+                    onClicked: PageController.goToPage(PageEnum.PageSettingsConnection)
+                }
+
+                SettingsTile {
+                    Layout.fillWidth: true
+
+                    text: qsTr("Application")
+                    icon.source: "qrc:/images/controls/app.svg"
+
+                    onClicked: PageController.goToPage(PageEnum.PageSettingsApplication)
+                }
+
+                SettingsTile {
+                    Layout.fillWidth: true
+
+                    text: qsTr("Backup")
+                    icon.source: "qrc:/images/controls/save.svg"
+
+                    onClicked: PageController.goToPage(PageEnum.PageSettingsBackup)
+                }
+
+                SettingsTile {
+                    Layout.fillWidth: true
+
+                    text: qsTr("About Vexel")
+                    icon.source: "qrc:/images/controls/info.svg"
+
+                    onClicked: PageController.goToPage(PageEnum.PageSettingsAbout)
+                }
+
+                SettingsTile {
+                    Layout.fillWidth: true
+
+                    visible: ServersUiController.hasServersFromGatewayApi
+
+                    text: qsTr("News & Notifications")
+                    icon.source: "qrc:/images/controls/news.svg"
+                    showBadge: NewsModel.hasUnread && SettingsController.isNewsNotificationsEnabled()
+
+                    onClicked: {
+                        PageController.showBusyIndicator(true)
+                        ApiNewsController.fetchNews(true)
+                        PageController.goToPage(PageEnum.PageSettingsNewsNotifications)
+                    }
+                }
+
+                SettingsTile {
+                    Layout.fillWidth: true
+
+                    visible: SettingsController.isDevModeEnabled
+
+                    text: qsTr("Dev console")
+                    icon.source: "qrc:/images/controls/bug.svg"
+
+                    onClicked: PageController.goToPage(PageEnum.PageDevMenu)
+                }
             }
 
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                visible: SettingsController.isDevModeEnabled
-
-                text: qsTr("Dev console")
-                icon.source: "qrc:/images/controls/bug.svg"
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                onClicked: PageController.goToPage(PageEnum.PageDevMenu)
-            }
-
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
+            LinkButtonType {
+                Layout.alignment: Qt.AlignHCenter
 
                 visible: GC.isDesktop()
-
                 text: qsTr("Close application")
-                icon.source: "qrc:/images/controls/x-circle.svg"
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
+                leftImageSource: "qrc:/images/controls/x-circle.svg"
+                colored: false
+                verticalPadding: 8
 
                 onClicked: PageController.closeApplication()
-            }
-
-            Item {
-                Layout.preferredHeight: 24
             }
         }
     }

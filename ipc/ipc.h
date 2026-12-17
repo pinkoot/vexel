@@ -8,7 +8,7 @@
 
 #include "../client/core/utils/utilities.h"
 
-#define IPC_SERVICE_URL "local:AmneziaVpnIpcInterface"
+#define IPC_SERVICE_URL "local:VexelVpnIpcInterface"
 
 namespace amnezia {
 
@@ -38,9 +38,17 @@ inline QString permittedProcessPath(PermittedProcess pid)
 }
 
 
+#ifdef Q_OS_LINUX
+inline QString getVpnDaemonSocketPath() {
+    return QStringLiteral("/run/vexel-vpn/daemon.sock");
+}
+#endif
+
 inline QString getIpcServiceUrl() {
 #ifdef Q_OS_WIN
     return IPC_SERVICE_URL;
+#elif defined(Q_OS_LINUX)
+    return QStringLiteral("/run/vexel-vpn/service.sock");
 #else
     return QString("/tmp/%1").arg(IPC_SERVICE_URL);
 #endif
@@ -49,6 +57,8 @@ inline QString getIpcServiceUrl() {
 inline QString getIpcProcessUrl(int pid) {
 #ifdef Q_OS_WIN
     return QString("%1_%2").arg(IPC_SERVICE_URL).arg(pid);
+#elif defined(Q_OS_LINUX)
+    return QStringLiteral("/run/vexel-vpn/process-%1.sock").arg(pid);
 #else
     return QString("/tmp/%1_%2").arg(IPC_SERVICE_URL).arg(pid);
 #endif

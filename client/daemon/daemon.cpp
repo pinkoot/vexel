@@ -443,6 +443,17 @@ bool Daemon::parseConfig(const QJsonObject& obj, InterfaceConfig& config) {
     config.m_specialJunk["I5"] = i5.toString();
   }
 
+  if (const QString version = obj.value(QStringLiteral("VexelWG")).toString(); !version.isEmpty()) {
+#if (defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)) || defined(Q_OS_WIN)
+    if (version != QStringLiteral("1")) {
+      return false;
+    }
+    config.m_vexelWg = true;
+#else
+    return false;
+#endif
+  }
+
   if (const auto headerProtectionKey = obj.value("HeaderProtectionKey"); !headerProtectionKey.isUndefined()) {
     config.m_headerProtectionKey = headerProtectionKey.toString();
   }

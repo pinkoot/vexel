@@ -516,8 +516,8 @@
     <name>HomeServerSummary</name>
     <message>
         <location filename="../ui/qml/Components/HomeServerSummary.qml" line="91"/>
-        <source>AmneziaWG 2.0 is outdated and no longer supported. Continued use requires a fresh installation of the AmneziaWG 3.1 container.</source>
-        <translation>AmneziaWG 2.0 sudah tidak terbaru dan tidak lagi didukung. Untuk melanjutkan penggunaan, diperlukan pemasangan ulang container AmneziaWG 3.1.</translation>
+        <source>VexelWG 2.0 is outdated and no longer supported. Continued use requires a fresh installation of the VexelWG 3.1 container.</source>
+        <translation>VexelWG 2.0 sudah tidak terbaru dan tidak lagi didukung. Untuk melanjutkan penggunaan, diperlukan pemasangan ulang container VexelWG 3.1.</translation>
     </message>
 </context>
 <context>
@@ -787,8 +787,8 @@ Ditemukan container yang sudah terpasang di server. Semua container yang terpasa
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="57"/>
         <location filename="../ui/utils/notificationHandler.cpp" line="64"/>
-        <source>AmneziaVPN</source>
-        <translation>AmneziaVPN</translation>
+        <source>Vexel</source>
+        <translation>Vexel</translation>
     </message>
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="58"/>
@@ -802,8 +802,8 @@ Ditemukan container yang sudah terpasang di server. Semua container yang terpasa
     </message>
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="88"/>
-        <source>AmneziaVPN notification</source>
-        <translation>Notifikasi AmneziaVPN</translation>
+        <source>Vexel notification</source>
+        <translation>Notifikasi Vexel</translation>
     </message>
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="89"/>
@@ -907,8 +907,8 @@ Ditemukan container yang sudah terpasang di server. Semua container yang terpasa
     <name>PageProtocolAwgClientSettings</name>
     <message>
         <location filename="../ui/qml/Pages2/PageProtocolAwgClientSettings.qml" line="52"/>
-        <source>AmneziaWG settings</source>
-        <translation>Pengaturan AmneziaWG</translation>
+        <source>VexelWG settings</source>
+        <translation>Pengaturan VexelWG</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageProtocolAwgClientSettings.qml" line="62"/>
@@ -1030,8 +1030,8 @@ Ditemukan container yang sudah terpasang di server. Semua container yang terpasa
     <name>PageProtocolAwgSettings</name>
     <message>
         <location filename="../ui/qml/Pages2/PageProtocolAwgSettings.qml" line="110"/>
-        <source>AmneziaWG settings</source>
-        <translation>Pengaturan AmneziaWG</translation>
+        <source>VexelWG settings</source>
+        <translation>Pengaturan VexelWG</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageProtocolAwgSettings.qml" line="122"/>
@@ -2373,8 +2373,8 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceDnsSettings.qml" line="60"/>
-        <source>Cannot remove AmneziaDNS from running server</source>
-        <translation>Tidak dapat menghapus AmneziaDNS dari server yang sedang berjalan</translation>
+        <source>Cannot remove Vexel DNS from running server</source>
+        <translation>Tidak dapat menghapus Vexel DNS dari server yang sedang berjalan</translation>
     </message>
 </context>
 <context>
@@ -3368,8 +3368,8 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="126"/>
-        <source>About AmneziaVPN</source>
-        <translation>Tentang AmneziaVPN</translation>
+        <source>About Vexel</source>
+        <translation>Tentang Vexel</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="140"/>
@@ -3381,8 +3381,8 @@ Buat satu dari pengaturan saat ini.</translation>
     <name>PageSettingsAbout</name>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="22"/>
-        <source>You have the latest version of AmneziaVPN</source>
-        <translation>Anda memiliki versi terbaru AmneziaVPN</translation>
+        <source>You have the latest version of Vexel</source>
+        <translation>Anda memiliki versi terbaru Vexel</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="26"/>
@@ -3391,13 +3391,13 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="69"/>
-        <source>Support Amnezia</source>
-        <translation>Dukung Amnezia</translation>
+        <source>Support Vexel</source>
+        <translation>Dukung Vexel</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="80"/>
-        <source>Amnezia is a free and open-source application. You can support the developers if you like it.</source>
-        <translation>Amnezia adalah aplikasi gratis dan open source. Anda dapat mendukung para pengembang jika Anda menyukainya.</translation>
+        <source>Vexel is a free and open-source application. You can support the developers if you like it.</source>
+        <translation>Vexel adalah aplikasi gratis dan open source. Anda dapat mendukung para pengembang jika Anda menyukainya.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="101"/>
@@ -3446,8 +3446,8 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="122"/>
-        <source>Amnezia Hub Telegram Bot</source>
-        <translation>Bot Telegram Amnezia Hub</translation>
+        <source>Vexel Hub Telegram Bot</source>
+        <translation>Bot Telegram Vexel Hub</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="123"/>
@@ -3683,13 +3683,13 @@ Buat satu dari pengaturan saat ini.</translation>
     <name>PageSettingsApiNativeConfigs</name>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApiNativeConfigs.qml" line="21"/>
-        <source>Save AmneziaVPN config</source>
-        <translation>Simpan config AmneziaVPN</translation>
+        <source>Save Vexel config</source>
+        <translation>Simpan config Vexel</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApiNativeConfigs.qml" line="186"/>
-        <source>For router setup or the AmneziaWG app</source>
-        <translation>Untuk penyiapan router atau aplikasi AmneziaWG</translation>
+        <source>For router setup or the VexelWG app</source>
+        <translation>Untuk penyiapan router atau aplikasi VexelWG</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApiNativeConfigs.qml" line="55"/>
@@ -3984,8 +3984,8 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApiSubscriptionKey.qml" line="111"/>
-        <source>Save AmneziaVPN config</source>
-        <translation>Simpan config AmneziaVPN</translation>
+        <source>Save Vexel config</source>
+        <translation>Simpan config Vexel</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApiSubscriptionKey.qml" line="112"/>
@@ -4004,8 +4004,8 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApiSubscriptionKey.qml" line="171"/>
-        <source>To read the QR code in the Amnezia app, tap + in the main menu → &apos;QR code&apos;</source>
-        <translation>Untuk membaca kode QR di aplikasi Amnezia, ketuk + di menu utama → &apos;Kode QR&apos;</translation>
+        <source>To read the QR code in the Vexel app, tap + in the main menu → &apos;QR code&apos;</source>
+        <translation>Untuk membaca kode QR di aplikasi Vexel, ketuk + di menu utama → &apos;Kode QR&apos;</translation>
     </message>
 </context>
 <context>
@@ -4224,8 +4224,8 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="274"/>
-        <source>All settings will be reset to default. All installed AmneziaVPN services will still remain on the server.</source>
-        <translation>Semua pengaturan akan dikembalikan ke bawaan. Semua layanan AmneziaVPN yang terpasang akan tetap tersisa di server.</translation>
+        <source>All settings will be reset to default. All installed Vexel services will still remain on the server.</source>
+        <translation>Semua pengaturan akan dikembalikan ke bawaan. Semua layanan Vexel yang terpasang akan tetap tersisa di server.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="275"/>
@@ -4262,8 +4262,8 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="64"/>
-        <source>The backup will contain your passwords and private keys for all servers added to AmneziaVPN. Keep this information in a secure place.</source>
-        <translation>Cadangan akan memuat kata sandi dan kunci privat Anda untuk semua server yang ditambahkan ke AmneziaVPN. Simpan informasi ini di tempat yang aman.</translation>
+        <source>The backup will contain your passwords and private keys for all servers added to Vexel. Keep this information in a secure place.</source>
+        <translation>Cadangan akan memuat kata sandi dan kunci privat Anda untuk semua server yang ditambahkan ke Vexel. Simpan informasi ini di tempat yang aman.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="87"/>
@@ -4331,13 +4331,13 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="52"/>
-        <source>Use AmneziaDNS</source>
-        <translation>Gunakan AmneziaDNS</translation>
+        <source>Use Vexel DNS</source>
+        <translation>Gunakan Vexel DNS</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="53"/>
-        <source>If AmneziaDNS is installed on the server</source>
-        <translation>Jika AmneziaDNS terpasang di server</translation>
+        <source>If Vexel DNS is installed on the server</source>
+        <translation>Jika Vexel DNS terpasang di server</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="79"/>
@@ -4346,8 +4346,8 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="80"/>
-        <source>When AmneziaDNS is not used or installed</source>
-        <translation>Ketika AmneziaDNS tidak digunakan atau tidak terpasang</translation>
+        <source>When Vexel DNS is not used or installed</source>
+        <translation>Ketika Vexel DNS tidak digunakan atau tidak terpasang</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="93"/>
@@ -4394,8 +4394,8 @@ Buat satu dari pengaturan saat ini.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="45"/>
-        <source>If AmneziaDNS is not used or installed</source>
-        <translation>Jika AmneziaDNS tidak digunakan atau tidak terpasang</translation>
+        <source>If Vexel DNS is not used or installed</source>
+        <translation>Jika Vexel DNS tidak digunakan atau tidak terpasang</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="63"/>
@@ -4865,8 +4865,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="101"/>
-        <source>Check the server for previously installed Amnezia services</source>
-        <translation>Periksa server untuk layanan Amnezia yang terpasang sebelumnya</translation>
+        <source>Check the server for previously installed Vexel services</source>
+        <translation>Periksa server untuk layanan Vexel yang terpasang sebelumnya</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="102"/>
@@ -4943,8 +4943,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="124"/>
-        <source>The update may take several minutes. Amnezia services on the server may restart briefly. The server will not be rebooted.</source>
-        <translation>Pembaruan mungkin memakan waktu beberapa menit. Layanan Amnezia di server mungkin dimulai ulang sebentar. Server tidak akan direboot.</translation>
+        <source>The update may take several minutes. Vexel services on the server may restart briefly. The server will not be rebooted.</source>
+        <translation>Pembaruan mungkin memakan waktu beberapa menit. Layanan Vexel di server mungkin dimulai ulang sebentar. Server tidak akan direboot.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="130"/>
@@ -4968,8 +4968,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="177"/>
-        <source>All installed AmneziaVPN services will still remain on the server.</source>
-        <translation>Semua layanan AmneziaVPN yang terpasang akan tetap tersisa di server.</translation>
+        <source>All installed Vexel services will still remain on the server.</source>
+        <translation>Semua layanan Vexel yang terpasang akan tetap tersisa di server.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="183"/>
@@ -4978,13 +4978,13 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="205"/>
-        <source>Clear server from Amnezia software</source>
-        <translation>Bersihkan server dari perangkat lunak Amnezia</translation>
+        <source>Clear server from Vexel software</source>
+        <translation>Bersihkan server dari perangkat lunak Vexel</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="209"/>
-        <source>Do you want to clear server from Amnezia software?</source>
-        <translation>Apakah Anda ingin membersihkan server dari perangkat lunak Amnezia?</translation>
+        <source>Do you want to clear server from Vexel software?</source>
+        <translation>Apakah Anda ingin membersihkan server dari perangkat lunak Vexel?</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="210"/>
@@ -4993,8 +4993,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="216"/>
-        <source>Cannot clear server from Amnezia software during active connection</source>
-        <translation>Tidak dapat membersihkan server dari perangkat lunak Amnezia selama koneksi aktif</translation>
+        <source>Cannot clear server from Vexel software during active connection</source>
+        <translation>Tidak dapat membersihkan server dari perangkat lunak Vexel selama koneksi aktif</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="237"/>
@@ -5044,8 +5044,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerProtocol.qml" line="52"/>
-        <source>AmneziaWG 2.0 is outdated and does not include the latest security improvements, but it will continue to work. Moving to AmneziaWG 3.1 by deploying a new container on the server is recommended for stronger protocol security</source>
-        <translation>AmneziaWG 2.0 sudah tidak terbaru dan tidak menyertakan peningkatan keamanan terkini, tetapi akan tetap berfungsi. Disarankan untuk beralih ke AmneziaWG 3.1 dengan men-deploy container baru di server demi keamanan protokol yang lebih kuat</translation>
+        <source>VexelWG 2.0 is outdated and does not include the latest security improvements, but it will continue to work. Moving to VexelWG 3.1 by deploying a new container on the server is recommended for stronger protocol security</source>
+        <translation>VexelWG 2.0 sudah tidak terbaru dan tidak menyertakan peningkatan keamanan terkini, tetapi akan tetap berfungsi. Disarankan untuk beralih ke VexelWG 3.1 dengan men-deploy container baru di server demi keamanan protokol yang lebih kuat</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerProtocol.qml" line="75"/>
@@ -5475,8 +5475,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardConfigSource.qml" line="290"/>
-        <source>Site Amnezia</source>
-        <translation>Situs Amnezia</translation>
+        <source>Site Vexel</source>
+        <translation>Situs Vexel</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardConfigSource.qml" line="125"/>
@@ -5495,8 +5495,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardConfigSource.qml" line="151"/>
-        <source>Configure Amnezia VPN on your own server</source>
-        <translation>Konfigurasikan VPN Amnezia di server pribadi Anda</translation>
+        <source>Configure Vexel on your own server</source>
+        <translation>Konfigurasikan VPN Vexel di server pribadi Anda</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardConfigSource.qml" line="168"/>
@@ -5573,8 +5573,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="132"/>
-        <source>Amnezia Hosting - VPN servers without complicated settings</source>
-        <translation>Amnezia Hosting - server VPN tanpa pengaturan yang rumit</translation>
+        <source>Vexel Hosting - VPN servers without complicated settings</source>
+        <translation>Vexel Hosting - server VPN tanpa pengaturan yang rumit</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="146"/>
@@ -5670,13 +5670,13 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardInstalling.qml" line="63"/>
-        <source>Amnezia has detected that your server is currently </source>
-        <translation>Amnezia mendeteksi bahwa server Anda saat ini </translation>
+        <source>Vexel has detected that your server is currently </source>
+        <translation>Vexel mendeteksi bahwa server Anda saat ini </translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardInstalling.qml" line="64"/>
-        <source>busy installing other software. Amnezia installation </source>
-        <translation>sedang sibuk memasang perangkat lunak lain. Pemasangan Amnezia </translation>
+        <source>busy installing other software. Vexel installation </source>
+        <translation>sedang sibuk memasang perangkat lunak lain. Pemasangan Vexel </translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardInstalling.qml" line="65"/>
@@ -5877,8 +5877,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="51"/>
-        <source>Save AmneziaVPN config</source>
-        <translation>Simpan config AmneziaVPN</translation>
+        <source>Save Vexel config</source>
+        <translation>Simpan config Vexel</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="58"/>
@@ -5892,8 +5892,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="72"/>
-        <source>Save AmneziaWG config</source>
-        <translation>Simpan config AmneziaWG</translation>
+        <source>Save VexelWG config</source>
+        <translation>Simpan config VexelWG</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="79"/>
@@ -5912,8 +5912,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="102"/>
-        <source>For the AmneziaVPN app</source>
-        <translation>Untuk aplikasi AmneziaVPN</translation>
+        <source>For the Vexel app</source>
+        <translation>Untuk aplikasi Vexel</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="103"/>
@@ -5927,8 +5927,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="105"/>
-        <source>AmneziaWG native format</source>
-        <translation>Format asli AmneziaWG</translation>
+        <source>VexelWG native format</source>
+        <translation>Format asli VexelWG</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="106"/>
@@ -6075,8 +6075,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShareConnection.qml" line="30"/>
-        <source>Save AmneziaVPN config</source>
-        <translation>Simpan config AmneziaVPN</translation>
+        <source>Save Vexel config</source>
+        <translation>Simpan config Vexel</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShareConnection.qml" line="125"/>
@@ -6095,8 +6095,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShareConnection.qml" line="198"/>
-        <source>To read the QR code in the Amnezia app, tap + in the main menu → &apos;QR code&apos;</source>
-        <translation>Untuk membaca kode QR di aplikasi Amnezia, ketuk + di menu utama → &apos;Kode QR&apos;</translation>
+        <source>To read the QR code in the Vexel app, tap + in the main menu → &apos;QR code&apos;</source>
+        <translation>Untuk membaca kode QR di aplikasi Vexel, ketuk + di menu utama → &apos;Kode QR&apos;</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShareConnection.qml" line="213"/>
@@ -6470,8 +6470,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="110"/>
-        <source>This legacy Amnezia subscription format is no longer supported</source>
-        <translation>Format langganan Amnezia lama ini tidak lagi didukung</translation>
+        <source>This legacy Vexel subscription format is no longer supported</source>
+        <translation>Format langganan Vexel lama ini tidak lagi didukung</translation>
     </message>
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="111"/>
@@ -6582,8 +6582,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="98"/>
-        <source>Amnezia helper service error</source>
-        <translation>Kesalahan layanan helper Amnezia</translation>
+        <source>Vexel helper service error</source>
+        <translation>Kesalahan layanan helper Vexel</translation>
     </message>
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="99"/>
@@ -6826,8 +6826,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="348"/>
-        <source>AmneziaWG protocol will be installed. It provides high connection speed and ensures stable operation even in the most challenging network conditions.</source>
-        <translation>Protokol AmneziaWG akan dipasang. Protokol ini memberikan kecepatan koneksi tinggi dan memastikan pengoperasian yang stabil bahkan dalam kondisi jaringan yang paling menantang.</translation>
+        <source>VexelWG protocol will be installed. It provides high connection speed and ensures stable operation even in the most challenging network conditions.</source>
+        <translation>Protokol VexelWG akan dipasang. Protokol ini memberikan kecepatan koneksi tinggi dan memastikan pengoperasian yang stabil bahkan dalam kondisi jaringan yang paling menantang.</translation>
     </message>
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="78"/>
@@ -6842,8 +6842,8 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
     </message>
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="77"/>
-        <source>AmneziaDNS</source>
-        <translation>AmneziaDNS</translation>
+        <source>Vexel DNS</source>
+        <translation>Vexel DNS</translation>
     </message>
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="89"/>
@@ -6877,14 +6877,14 @@ Hanya satu yang dapat aktif dalam satu waktu: VPN atau proxy lokal</translation>
         <source>OpenVPN is one of the most popular and reliable VPN protocols. It uses SSL/TLS encryption, supports a wide variety of devices and operating systems, and is continuously improved by the community due to its open-source nature. It provides a good balance between speed and security but is easily recognized by DPI systems, making it susceptible to blocking.
 
 Features:
-* Available on all AmneziaVPN platforms
+* Available on all Vexel platforms
 * Normal battery consumption on mobile devices
 * Flexible customization for various devices and OS
 * Operates over both TCP and UDP protocols</source>
         <translation>OpenVPN adalah salah satu protokol VPN paling populer dan paling andal. Protokol ini menggunakan enkripsi SSL/TLS, mendukung berbagai macam perangkat dan sistem operasi, dan terus ditingkatkan oleh komunitas berkat sifatnya yang open source. Protokol ini memberikan keseimbangan yang baik antara kecepatan dan keamanan tetapi mudah dikenali oleh sistem DPI, sehingga rentan diblokir.
 
 Fitur:
-* Tersedia di semua platform AmneziaVPN
+* Tersedia di semua platform Vexel
 * Konsumsi baterai normal di perangkat seluler
 * Kustomisasi fleksibel untuk berbagai perangkat dan OS
 * Beroperasi melalui protokol TCP dan UDP</translation>
@@ -6894,7 +6894,7 @@ Fitur:
         <source>WireGuard is a modern, streamlined VPN protocol offering stable connectivity and excellent performance across all devices. It uses fixed encryption settings, delivering lower latency and higher data transfer speeds compared to OpenVPN. However, WireGuard is easily identifiable by DPI systems due to its distinctive packet signatures, making it susceptible to blocking.
 
 Features:
-* Available on all AmneziaVPN platforms
+* Available on all Vexel platforms
 * Low power consumption on mobile devices
 * Minimal configuration required
 * Easily detected by DPI systems (susceptible to blocking)
@@ -6902,7 +6902,7 @@ Features:
         <translation>WireGuard adalah protokol VPN modern yang efisien, menawarkan konektivitas stabil dan kinerja sangat baik di semua perangkat. Protokol ini menggunakan pengaturan enkripsi tetap, memberikan latensi lebih rendah dan kecepatan transfer data lebih tinggi dibandingkan OpenVPN. Namun, WireGuard mudah diidentifikasi oleh sistem DPI karena tanda tangan paketnya yang khas, sehingga rentan diblokir.
 
 Fitur:
-* Tersedia di semua platform AmneziaVPN
+* Tersedia di semua platform Vexel
 * Konsumsi daya rendah di perangkat seluler
 * Konfigurasi minimal yang diperlukan
 * Mudah dideteksi oleh sistem DPI (rentan diblokir)
@@ -6910,22 +6910,22 @@ Fitur:
     </message>
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="151"/>
-        <source>AmneziaWG is a modern VPN protocol based on WireGuard, combining simplified architecture with high performance across all devices. It addresses WireGuard&apos;s main vulnerability (easy detection by DPI systems) through advanced obfuscation techniques, making VPN traffic indistinguishable from regular internet traffic.
+        <source>VexelWG is a modern VPN protocol based on WireGuard, combining simplified architecture with high performance across all devices. It addresses WireGuard&apos;s main vulnerability (easy detection by DPI systems) through advanced obfuscation techniques, making VPN traffic indistinguishable from regular internet traffic.
 
-AmneziaWG is an excellent choice for those seeking a fast, stealthy VPN connection.
+VexelWG is an excellent choice for those seeking a fast, stealthy VPN connection.
 
 Features:
-* Available on all AmneziaVPN platforms
+* Available on all Vexel platforms
 * Low battery consumption on mobile devices
 * Minimal settings required
 * Undetectable by traffic analysis systems (DPI)
 * Operates over UDP protocol</source>
-        <translation>AmneziaWG adalah protokol VPN modern berbasis WireGuard, menggabungkan arsitektur sederhana dengan kinerja tinggi di semua perangkat. Protokol ini mengatasi kerentanan utama WireGuard (mudah dideteksi oleh sistem DPI) melalui teknik obfuskasi canggih, membuat lalu lintas VPN tidak dapat dibedakan dari lalu lintas internet biasa.
+        <translation>VexelWG adalah protokol VPN modern berbasis WireGuard, menggabungkan arsitektur sederhana dengan kinerja tinggi di semua perangkat. Protokol ini mengatasi kerentanan utama WireGuard (mudah dideteksi oleh sistem DPI) melalui teknik obfuskasi canggih, membuat lalu lintas VPN tidak dapat dibedakan dari lalu lintas internet biasa.
 
-AmneziaWG adalah pilihan tepat bagi mereka yang mencari koneksi VPN yang cepat dan sulit terdeteksi.
+VexelWG adalah pilihan tepat bagi mereka yang mencari koneksi VPN yang cepat dan sulit terdeteksi.
 
 Fitur:
-* Tersedia di semua platform AmneziaVPN
+* Tersedia di semua platform Vexel
 * Konsumsi baterai rendah di perangkat seluler
 * Pengaturan minimal yang diperlukan
 * Tidak terdeteksi oleh sistem analisis lalu lintas (DPI)
@@ -6957,7 +6957,7 @@ Fitur:
         <source>IKEv2, combined with IPSec encryption, is a modern and reliable VPN protocol. It reconnects quickly when switching networks or devices, making it ideal for dynamic network environments. While it provides good security and speed, it&apos;s easily recognized by DPI systems and susceptible to blocking.
 
 Features:
-* Available in AmneziaVPN only on Windows
+* Available in Vexel only on Windows
 * Low battery consumption on mobile devices
 * Minimal configuration required
 * Detectable by DPI analysis systems(easily blocked)
@@ -6965,7 +6965,7 @@ Features:
         <translation>IKEv2, dipadukan dengan enkripsi IPSec, adalah protokol VPN modern dan andal. Protokol ini tersambung ulang dengan cepat saat beralih jaringan atau perangkat, membuatnya ideal untuk lingkungan jaringan yang dinamis. Meskipun memberikan keamanan dan kecepatan yang baik, protokol ini mudah dikenali oleh sistem DPI dan rentan diblokir.
 
 Fitur:
-* Tersedia di AmneziaVPN hanya di Windows
+* Tersedia di Vexel hanya di Windows
 * Konsumsi baterai rendah di perangkat seluler
 * Konfigurasi minimal yang diperlukan
 * Dapat dideteksi oleh sistem analisis DPI (mudah diblokir)
@@ -6973,7 +6973,7 @@ Fitur:
     </message>
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="189"/>
-        <source>After installation, Amnezia will create a
+        <source>After installation, Vexel will create a
 
  file storage on your server. You will be able to access it using
  FileZilla or other SFTP clients, as well as mount the disk on your device to access
@@ -6981,7 +6981,7 @@ Fitur:
 
 For more detailed information, you can
  find it in the support section under &quot;Create SFTP file storage.&quot; </source>
-        <translation>Setelah pemasangan, Amnezia akan membuat
+        <translation>Setelah pemasangan, Vexel akan membuat
 
  penyimpanan berkas di server Anda. Anda akan dapat mengaksesnya menggunakan
  FileZilla atau klien SFTP lain, serta menautkan disk di perangkat Anda untuk mengaksesnya
@@ -7636,9 +7636,9 @@ Untuk informasi lebih terperinci, Anda dapat
     </message>
     <message>
         <location filename="../ui/qml/main2.qml" line="280"/>
-        <source>This legacy Amnezia subscription type can no longer be used to connect in this application version.
+        <source>This legacy Vexel subscription type can no longer be used to connect in this application version.
 Remove the server from the app to continue.</source>
-        <translation>Jenis langganan Amnezia lama ini tidak dapat lagi digunakan untuk tersambung di versi aplikasi ini.
+        <translation>Jenis langganan Vexel lama ini tidak dapat lagi digunakan untuk tersambung di versi aplikasi ini.
 Hapus server dari aplikasi untuk melanjutkan.</translation>
     </message>
     <message>
@@ -7655,6 +7655,19 @@ Hapus server dari aplikasi untuk melanjutkan.</translation>
         <location filename="../ui/qml/main2.qml" line="286"/>
         <source>Cannot remove server during active connection</source>
         <translation>Tidak dapat menghapus server selama koneksi aktif</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsLanguageCard</name>
+    <message>
+        <location filename="../ui/qml/Components/SettingsLanguageCard.qml" line="52"/>
+        <source>Interface language</source>
+        <translation>Bahasa antarmuka</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/SettingsLanguageCard.qml" line="104"/>
+        <source>All languages</source>
+        <translation>Semua bahasa</translation>
     </message>
 </context>
 </TS>

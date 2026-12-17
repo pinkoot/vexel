@@ -1,0 +1,52 @@
+--- a/device/device.go
++++ b/device/device.go
+@@ -18,6 +18,8 @@
+ )
+ 
+ type Device struct {
++	initialHandshakeHash [32]byte
++
+ 	state struct {
+ 		// state holds the device's state. It is accessed atomically.
+ 		// Use the device.deviceState method to read it.
+@@ -323,9 +325,20 @@
+ }
+ 
+ func NewDevice(tunDevice tun.Device, bind conn.Bind, logger *Logger) *Device {
++	return newDevice(tunDevice, bind, logger, InitialHash)
++}
++
++func NewVexelDevice(tunDevice tun.Device, bind conn.Bind, logger *Logger) *Device {
++	var hash [32]byte
++	mixHash(&hash, &InitialChainKey, []byte("VexelWG v1"))
++	return newDevice(tunDevice, bind, logger, hash)
++}
++
++func newDevice(tunDevice tun.Device, bind conn.Bind, logger *Logger, initialHandshakeHash [32]byte) *Device {
+ 	var rang UintRange
+ 
+ 	device := new(Device)
++	device.initialHandshakeHash = initialHandshakeHash
+ 	device.state.state.Store(uint32(deviceStateDown))
+ 	device.closed = make(chan struct{})
+ 	device.log = logger
+--- a/device/noise-protocol.go
++++ b/device/noise-protocol.go
+@@ -187,7 +187,7 @@
+ 
+ 	// create ephemeral key
+ 	var err error
+-	handshake.hash = InitialHash
++	handshake.hash = device.initialHandshakeHash
+ 	handshake.chainKey = InitialChainKey
+ 	handshake.localEphemeral, err = newPrivateKey()
+ 	if err != nil {
+@@ -262,7 +262,7 @@
+ 	device.staticIdentity.RLock()
+ 	defer device.staticIdentity.RUnlock()
+ 
+-	mixHash(&hash, &InitialHash, device.staticIdentity.publicKey[:])
++	mixHash(&hash, &device.initialHandshakeHash, device.staticIdentity.publicKey[:])
+ 	mixHash(&hash, &hash, msg.Ephemeral[:])
+ 	mixKey(&chainKey, &InitialChainKey, msg.Ephemeral[:])
+ 

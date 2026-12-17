@@ -80,7 +80,7 @@ PageType {
     function handleLocalProxyToggle(checked) {
         if (checked) {
             if (!ServersUiController.processedServerIsPremium) {
-                PageController.showNotificationMessage(qsTr("Local proxy is available only for Amnezia Premium"))
+                PageController.showNotificationMessage(qsTr("Local proxy requires a supported subscription."))
                 return
             }
             const wasVpnActive = ConnectionController.isConnected || ConnectionController.isConnectionInProgress
@@ -206,7 +206,7 @@ PageType {
                 BodyTextType {
                     Layout.fillWidth: true
 
-                    text: qsTr("Used by specific apps (e.g., CensorTracker extension) via Amnezia Premium.\nOnly one can be active at a time: VPN or local proxy")
+                    text: qsTr("Use the local proxy with compatible apps.\nOnly one can be active at a time: VPN or local proxy")
                     color: AmneziaStyle.color.textSecondary
                 }
             }

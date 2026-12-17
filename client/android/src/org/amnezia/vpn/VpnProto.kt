@@ -13,15 +13,15 @@ enum class VpnProto(
 ) {
     WIREGUARD(
         "WireGuard",
-        "org.amnezia.vpn:amneziaAwgService",
+        "${BuildConfig.APPLICATION_ID}:vexelWgService",
         AwgService::class.java
     ) {
         override fun createProtocol(): Protocol = Wireguard()
     },
 
     AWG(
-        "AmneziaWG",
-        "org.amnezia.vpn:amneziaAwgService",
+        "VexelWG",
+        "${BuildConfig.APPLICATION_ID}:vexelWgService",
         AwgService::class.java
     ) {
         override fun createProtocol(): Protocol = Awg()
@@ -29,7 +29,7 @@ enum class VpnProto(
 
     OPENVPN(
         "OpenVPN",
-        "org.amnezia.vpn:amneziaOpenVpnService",
+        "${BuildConfig.APPLICATION_ID}:vexelOpenVpnService",
         OpenVpnService::class.java
     ) {
         override fun createProtocol(): Protocol = OpenVpn()
@@ -37,7 +37,7 @@ enum class VpnProto(
 
     XRAY(
         "XRay",
-        "org.amnezia.vpn:amneziaXrayService",
+        "${BuildConfig.APPLICATION_ID}:vexelXrayService",
         XrayService::class.java
     ) {
         override fun createProtocol(): Protocol = Xray.instance
@@ -45,7 +45,7 @@ enum class VpnProto(
 
     SSXRAY(
         "SSXRay",
-        "org.amnezia.vpn:amneziaXrayService",
+        "${BuildConfig.APPLICATION_ID}:vexelXrayService",
         XrayService::class.java
     ) {
         override fun createProtocol(): Protocol = Xray.instance

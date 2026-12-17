@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 #include "localsocketcontroller.h"
+#include "../../ipc/ipc.h"
 
 #include <stdint.h>
 
@@ -104,7 +105,9 @@ void LocalSocketController::initializeInternal() {
   m_daemonState = eInitializing;
 
 #ifdef MZ_WINDOWS
-  QString path = "\\\\.\\pipe\\amneziavpn";
+  QString path = "\\\\.\\pipe\\vexelvpn";
+#elif defined(MZ_LINUX)
+  QString path = amnezia::getVpnDaemonSocketPath();
 #else
   QString path = "/var/run/amneziavpn/daemon.socket";
   if (!QFileInfo::exists(path)) {

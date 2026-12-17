@@ -47,10 +47,10 @@ QString getBaseDescription(const QMap<DockerContainer, ContainerConfig> &contain
     if (hasWriteAccess) {
         const bool isDnsInstalled = containers.contains(DockerContainer::Dns);
         if (isAmneziaDnsEnabled && isDnsInstalled) {
-            description += QStringLiteral("Amnezia DNS | ");
+            description += QStringLiteral("Vexel DNS | ");
         }
     } else if (primaryDnsIsAmnezia) {
-        description += QStringLiteral("Amnezia DNS | ");
+        description += QStringLiteral("Vexel DNS | ");
     }
     return description;
 }
@@ -64,19 +64,22 @@ QString getProtocolName(DockerContainer defaultContainer, const QMap<DockerConta
         const auto it = containers.constFind(defaultContainer);
         if (it != containers.cend()) {
             if (const AwgProtocolConfig *awg = it->getAwgProtocolConfig()) {
+                const QString &vexelVersion = awg->clientConfig ? awg->clientConfig->vexelWgVersion
+                                                               : awg->serverConfig.vexelWgVersion;
+                if (vexelVersion == QStringLiteral("1")) {
+                    return QStringLiteral("VexelWG");
+                }
+                containerName = QStringLiteral("WG (AWG)");
                 QString version = awg->clientProtocolVersion();
                 if (version.isEmpty()) {
                     version = awg->serverProtocolVersion();
                 }
                 protocolVersion = AwgProtocolConfig::protocolVersionString(version);
-                if (defaultContainer == DockerContainer::Awg && !awg->serverConfig.isThirdPartyConfig) {
-                    containerName = QStringLiteral("AmneziaWG Legacy");
-                }
             }
         }
     }
 
-    return containerName + protocolVersion + QStringLiteral(" | ");
+    return containerName + protocolVersion;
 }
 
 } // namespace
@@ -98,9 +101,9 @@ ServerDescription buildServerDescription(const SelfHostedAdminServerConfig &serv
     row.serverName = server.displayName;
     row.baseDescription = getBaseDescription(server.containers, isAmneziaDnsEnabled, row.hasWriteAccess, row.primaryDnsIsAmnezia);
 
-    const QString protocolName = getProtocolName(server.defaultContainer, server.containers);
+    row.protocolName = getProtocolName(server.defaultContainer, server.containers);
     row.expandedServerDescription = row.baseDescription + row.hostName;
-    row.collapsedServerDescription = row.baseDescription + protocolName + row.hostName;
+    row.collapsedServerDescription = row.baseDescription + row.protocolName + QStringLiteral(" | ") + row.hostName;
     return row;
 }
 
@@ -114,9 +117,9 @@ ServerDescription buildServerDescription(const SelfHostedUserServerConfig &serve
     row.serverName = server.displayName;
     row.baseDescription = getBaseDescription(server.containers, isAmneziaDnsEnabled, row.hasWriteAccess, row.primaryDnsIsAmnezia);
 
-    const QString protocolName = getProtocolName(server.defaultContainer, server.containers);
+    row.protocolName = getProtocolName(server.defaultContainer, server.containers);
     row.expandedServerDescription = row.baseDescription + row.hostName;
-    row.collapsedServerDescription = row.baseDescription + protocolName + row.hostName;
+    row.collapsedServerDescription = row.baseDescription + row.protocolName + QStringLiteral(" | ") + row.hostName;
     return row;
 }
 
@@ -128,9 +131,9 @@ ServerDescription buildServerDescription(const NativeServerConfig &server, bool 
     row.serverName = server.displayName;
     row.baseDescription = getBaseDescription(server.containers, isAmneziaDnsEnabled, row.hasWriteAccess, row.primaryDnsIsAmnezia);
 
-    const QString protocolName = getProtocolName(server.defaultContainer, server.containers);
+    row.protocolName = getProtocolName(server.defaultContainer, server.containers);
     row.expandedServerDescription = row.baseDescription + row.hostName;
-    row.collapsedServerDescription = row.baseDescription + protocolName + row.hostName;
+    row.collapsedServerDescription = row.baseDescription + row.protocolName + QStringLiteral(" | ") + row.hostName;
     return row;
 }
 

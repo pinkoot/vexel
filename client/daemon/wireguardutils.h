@@ -14,7 +14,11 @@
 
 #include "interfaceconfig.h"
 
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+constexpr const char* WG_INTERFACE = "vex0";
+#else
 constexpr const char* WG_INTERFACE = "amn0";
+#endif
 
 class WireguardUtils : public QObject {
   Q_OBJECT

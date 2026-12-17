@@ -1,6 +1,9 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.impl
+import QtQuick.Layouts
+
+import "TextTypes"
 
 import Style 1.0
 
@@ -9,10 +12,10 @@ TabButton {
 
     property bool showBadge: false
 
-    implicitWidth: 44
-    implicitHeight: 44
-    width: 44
-    height: 44
+    implicitWidth: 92
+    implicitHeight: 62
+    width: implicitWidth
+    height: implicitHeight
 
     hoverEnabled: true
 
@@ -25,21 +28,30 @@ TabButton {
     Accessible.name: root.text
 
     background: Item {
+        Rectangle {
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: 42
+            height: 3
+            radius: height / 2
+            color: AmneziaStyle.color.accentLight
+            visible: root.checked
+        }
+
         FocusRingType {
             radius: 12
             visible: root.visualFocus
         }
     }
 
-    contentItem: Item {
-        implicitWidth: root.icon.width
-        implicitHeight: root.icon.height
+    contentItem: ColumnLayout {
+        spacing: 2
 
         IconImage {
-            anchors.centerIn: parent
-
-            width: root.icon.width
-            height: root.icon.height
+            Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: 4
+            Layout.preferredWidth: root.icon.width
+            Layout.preferredHeight: root.icon.height
 
             source: root.icon.source
             sourceSize: Qt.size(root.icon.width, root.icon.height)
@@ -54,6 +66,12 @@ TabButton {
                 visible: root.showBadge
                 color: AmneziaStyle.color.accentLight
             }
+        }
+        SmallTextType {
+            Layout.alignment: Qt.AlignHCenter
+            Layout.bottomMargin: 5
+            text: root.text
+            color: root.checked ? AmneziaStyle.color.accentLight : AmneziaStyle.color.textSecondary
         }
     }
 

@@ -607,6 +607,11 @@ QJsonObject ImportController::extractWireGuardConfig(const QString &data, Config
     QString protocolName = configKey::wireguard;
     ConfigTypes detectedType = ConfigTypes::WireGuard;
 
+    const QString vexelWgVersion = configMap.value(QStringLiteral("# VexelWG"));
+    if (!vexelWgVersion.isEmpty()) {
+        configMap.insert(configKey::vexelWgVersion, vexelWgVersion);
+    }
+
     const QStringList awgProtocolKeys = configKey::awgProtocolKeys();
 
     bool hasAwgKeys = std::any_of(awgProtocolKeys.begin(), awgProtocolKeys.end(),

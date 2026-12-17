@@ -17,13 +17,13 @@ PageType {
     id: root
 
     readonly property var instructionsModel: [
-        { title: qsTr("Windows"), link: qsTr("documentation/instructions/connect-amnezia-premium#windows") },
-        { title: qsTr("macOS"), link: qsTr("documentation/instructions/connect-amnezia-premium#macos") },
-        { title: qsTr("Android"), link: qsTr("documentation/instructions/connect-amnezia-premium#android") },
+        { title: qsTr("Windows"), link: qsTr("vpn") },
+        { title: qsTr("macOS"), link: qsTr("vpn") },
+        { title: qsTr("Android"), link: qsTr("vpn") },
         { title: qsTr("AndroidTV"), link: qsTr("documentation/instructions/android_tv_connect/") },
-        { title: qsTr("iOS"), link: qsTr("documentation/instructions/connect-amnezia-premium#ios") },
-        { title: qsTr("Linux"), link: qsTr("documentation/instructions/connect-amnezia-premium#linux") },
-        { title: qsTr("Routers"), link: qsTr("documentation/instructions/connect-amnezia-premium#routers") }
+        { title: qsTr("iOS"), link: qsTr("vpn") },
+        { title: qsTr("Linux"), link: qsTr("vpn") },
+        { title: qsTr("Routers"), link: qsTr("vpn") }
     ]
 
     FlickableType {
@@ -46,7 +46,7 @@ PageType {
                 Layout.fillWidth: true
 
                 title: qsTr("How to connect on another device")
-                description: qsTr("Setup guides on the Amnezia website")
+                description: qsTr("Setup documentation")
             }
 
             Repeater {

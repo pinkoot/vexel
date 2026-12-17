@@ -69,7 +69,7 @@ PageType {
 
     function protocolDisplayName(protocol) {
         switch (protocol) {
-        case "awg": return "AmneziaWG"
+        case "awg": return "WG (AWG)"
         case "vless": return "VLESS"
         default: return protocol || ""
         }
@@ -100,14 +100,52 @@ PageType {
 
     Item {
         anchors.fill: parent
-        anchors.bottomMargin: collapsedBar.height
 
         ColumnLayout {
             anchors.fill: parent
             anchors.topMargin: PageController.safeAreaTopMargin
             anchors.bottomMargin: 12
 
-            spacing: 0
+            anchors.leftMargin: 18
+            anchors.rightMargin: 18
+            spacing: 8
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.topMargin: 8
+                spacing: 8
+
+                VexelLogo {
+                    Layout.preferredWidth: 148
+                    Layout.preferredHeight: 46
+                }
+
+                Item {
+                    Layout.fillWidth: true
+                }
+
+                IconButtonType {
+                    icon.source: "qrc:/images/controls/settings.svg"
+                    Accessible.name: qsTr("Settings")
+                    onClicked: PageController.goToPage(PageEnum.PageSettings)
+                }
+            }
+
+            HomeInfoButton {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 54
+                Layout.topMargin: 8
+                framed: true
+                largeText: true
+                text: ServersUiController.defaultServerName
+                leftImageSource: ServersUiController.defaultServerImagePathCollapsed || "qrc:/images/controls/server.svg"
+                leftImageColor: ServersUiController.defaultServerImagePathCollapsed ? AmneziaStyle.color.transparent
+                                                                                    : AmneziaStyle.color.iconDefault
+                leftImageWidth: 26
+                leftImageHeight: 20
+                rightImageSource: "qrc:/images/controls/chevron-right.svg"
+                onClicked: drawer.open()
+            }
 
             HomeInfoButton {
                 id: loggingButton
@@ -148,7 +186,7 @@ PageType {
                 Layout.fillHeight: true
                 Layout.minimumHeight: 140
                 Layout.topMargin: 16
-                Layout.bottomMargin: 28
+                Layout.bottomMargin: 12
 
                 ConnectButton {
                     id: connectButton
@@ -156,6 +194,51 @@ PageType {
                     anchors.centerIn: parent
                     width: Math.min(implicitWidth, parent.width, parent.height)
                     height: width
+                }
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.leftMargin: 8
+                Layout.rightMargin: 8
+                Layout.bottomMargin: 4
+                spacing: 16
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    spacing: 4
+
+                    SmallTextType { text: qsTranslate("PageProtocolXrayTransportSettings", "Host") }
+                    BodyTextType {
+                        Layout.fillWidth: true
+                        text: ServersUiController.serverHostName(ServersUiController.defaultServerId) || "—"
+                        elide: Text.ElideRight
+                        maximumLineCount: 1
+                        font.weight: 600
+                    }
+                }
+
+                Rectangle {
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: 1
+                    color: AmneziaStyle.color.borderFaint
+                }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    spacing: 4
+
+                    SmallTextType { text: qsTr("VPN protocol") }
+                    BodyTextType {
+                        Layout.fillWidth: true
+                        text: (root.isApiProtocolSelectionVisible ? root.protocolDisplayName(root.apiCurrentProtocol || root.apiAvailableProtocols[0])
+                                                                 : ServersUiController.defaultServerDefaultContainerName) || "—"
+                        elide: Text.ElideRight
+                        maximumLineCount: 1
+                        font.weight: 600
+                    }
                 }
             }
 
@@ -201,97 +284,10 @@ PageType {
         }
     }
 
-    Item {
-        id: collapsedBar
-
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-
-        height: drawer.contentTopOffset + collapsedSummary.height
-
-        Rectangle {
-            anchors.fill: parent
-            anchors.bottomMargin: -border.width
-
-            topLeftRadius: 16
-            topRightRadius: 16
-            color: drawer.defaultColor
-            border.color: drawer.borderColor
-            border.width: 1
-        }
-
-        SheetGrabberType {
-            anchors.top: parent.top
-            anchors.topMargin: 16
-            anchors.horizontalCenter: parent.horizontalCenter
-        }
-
-        MouseArea {
-            id: collapsedBarMouseArea
-
-            property real pressY: 0
-            property bool dragStarted: false
-
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            preventStealing: true
-
-            onPressed: function(mouse) {
-                pressY = mouse.y
-                dragStarted = false
-            }
-            onPositionChanged: function(mouse) {
-                if (!pressed) {
-                    return
-                }
-                if (!dragStarted && pressY - mouse.y > Application.styleHints.startDragDistance) {
-                    dragStarted = true
-                    drawer.beginDrag()
-                }
-                if (dragStarted) {
-                    drawer.dragTo(drawer.closedY + mouse.y - pressY)
-                }
-            }
-            onReleased: {
-                if (dragStarted) {
-                    drawer.endDrag()
-                }
-            }
-            onClicked: {
-                if (!dragStarted) {
-                    drawer.open()
-                }
-            }
-        }
-
-        HomeServerSummary {
-            id: collapsedSummary
-
-            anchors.top: parent.top
-            anchors.topMargin: drawer.contentTopOffset
-            anchors.left: parent.left
-            anchors.right: parent.right
-
-            expanded: false
-            pressed: collapsedBarMouseArea.pressed
-            outdatedWarningVisible: root.isOutdatedAwgWarningVisible
-            protocolSelectionVisible: root.isApiProtocolSelectionVisible
-            protocolSelectable: root.apiAvailableProtocols.length > 1
-            protocolText: root.protocolDisplayName(root.apiAvailableProtocols.length > 1 ? root.apiCurrentProtocol : root.apiAvailableProtocols[0])
-
-            onExpandRequested: drawer.open()
-            onServerInfoRequested: root.openServerInfo()
-            onProtocolSelectionRequested: root.openProtocolSelection()
-        }
-    }
-
     SheetType {
         id: drawer
 
         bottomY: root.height
-        closedY: root.height - collapsedBar.height
         borderColor: AmneziaStyle.color.borderSoft
         grabberTopMargin: 16
         expandedHeight: Qt.platform.os !== "ios" ? root.height * 0.9 : screen.height * 0.77
@@ -306,6 +302,7 @@ PageType {
                 anchors.right: parent.right
 
                 expanded: true
+                outdatedWarningVisible: root.isOutdatedAwgWarningVisible
                 protocolSelectionVisible: root.isApiProtocolSelectionVisible
                 protocolSelectable: root.apiAvailableProtocols.length > 1
                 protocolText: root.protocolDisplayName(root.apiAvailableProtocols.length > 1 ? root.apiCurrentProtocol : root.apiAvailableProtocols[0])

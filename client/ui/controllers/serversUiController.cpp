@@ -195,7 +195,9 @@ QString ServersUiController::getDefaultServerDefaultContainerName() const
     if (description.serverId.isEmpty()) {
         return QString();
     }
-    return ContainerUtils::containerHumanNames().value(description.defaultContainer);
+    return description.protocolName.isEmpty()
+        ? ContainerUtils::containerHumanNames().value(description.defaultContainer)
+        : description.protocolName;
 }
 
 QString ServersUiController::getDefaultServerDescriptionCollapsed() const

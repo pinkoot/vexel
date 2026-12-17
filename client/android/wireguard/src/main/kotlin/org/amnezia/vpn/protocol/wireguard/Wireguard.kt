@@ -29,7 +29,7 @@ open class Wireguard : Protocol() {
 
     private var tunnelHandle: Int = -1
     private var config: WireguardConfig? = null // save config for reconnect
-    protected open val ifName: String = "amn0"
+    private val ifName: String = "vex0"
     private lateinit var scope: CoroutineScope
     private var statusJob: Job? = null
 

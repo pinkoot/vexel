@@ -3,8 +3,11 @@
         <file>../fonts/pt-root-ui_vf.ttf</file>
     </qresource>
     <qresource prefix="/images">
-        <file>amneziaLogo.svg</file>
-        <file>AmneziaVPN.png</file>
+        <file>vexel.svg</file>
+        <file>vexel-wordmark.png</file>
+        <file>tray/vexel-connected.svg</file>
+        <file>tray/vexel-disconnected.svg</file>
+        <file>tray/vexel-error.svg</file>
         <file>controls/alert-circle.svg</file>
         <file>controls/alert-triangle.svg</file>
         <file>update/updateHeroDark.jpg</file>
@@ -12,7 +15,6 @@
         <file>update/arrow-up-circle.svg</file>
         <file>update/wrench.svg</file>
         <file>update/arrow-down-circle.svg</file>
-        <file>controls/amnezia.svg</file>
         <file>controls/app.svg</file>
         <file>controls/archive-restore.svg</file>
         <file>controls/arrow-left.svg</file>
@@ -76,9 +78,6 @@
         <file>controls/trash.svg</file>
         <file>controls/trash-2.svg</file>
         <file>controls/x-circle.svg</file>
-        <file>tray/active.png</file>
-        <file>tray/default.png</file>
-        <file>tray/error.png</file>
         <file>controls/monitor.svg</file>
     </qresource>
 </RCC>

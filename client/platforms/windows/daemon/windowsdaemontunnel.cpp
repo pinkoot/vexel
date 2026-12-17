@@ -34,7 +34,7 @@ int WindowsDaemonTunnel::run(QStringList& tokens) {
 
   QCoreApplication app();
 
-  QCoreApplication::setApplicationName("Amnezia VPN Tunnel");
+  QCoreApplication::setApplicationName("Vexel VPN Tunnel");
   QCoreApplication::setApplicationVersion(Constants::versionString());
 
   if (tokens.length() != 2) {
@@ -49,7 +49,14 @@ int WindowsDaemonTunnel::run(QStringList& tokens) {
   }
   // This process will be used by the wireguard tunnel. No need to call
   // FreeLibrary.
-  HMODULE tunnelLib = LoadLibrary(TEXT("tunnel.dll"));
+  const bool vexelWg = maybeConfig.startsWith(QStringLiteral("[Interface]\n# VexelWG = 1\n"));
+  if (!SetEnvironmentVariableW(L"VEXEL_WG_PROTOCOL", vexelWg ? L"1" : L"0")) {
+    WindowsUtils::windowsLog("Failed to select the tunnel protocol");
+    return 1;
+  }
+
+  const QString library = QCoreApplication::applicationDirPath() + QStringLiteral("/tunnel.dll");
+  HMODULE tunnelLib = LoadLibraryExW(reinterpret_cast<LPCWSTR>(library.utf16()), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
   if (!tunnelLib) {
     WindowsUtils::windowsLog("Failed to load tunnel.dll");
     return 1;

@@ -182,6 +182,8 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
 endif()
 
 if(WIN32)
+    set_target_properties(${PROJECT} PROPERTIES WIN32_EXECUTABLE TRUE)
+    target_link_options(${PROJECT} PRIVATE "/MANIFESTUAC:level='requireAdministrator' uiAccess='false'")
     configure_file(
         ${CMAKE_CURRENT_LIST_DIR}/platforms/windows/amneziavpn.rc.in
         ${CMAKE_CURRENT_BINARY_DIR}/amneziavpn.rc

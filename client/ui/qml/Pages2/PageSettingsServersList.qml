@@ -26,6 +26,19 @@ PageType {
             width: servers.width
 
             title: qsTr("Servers")
+
+            IconButtonType {
+                visible: !SettingsController.isOnTv() && ServersUiController.hasServerWithWriteAccess()
+                icon.source: "qrc:/images/controls/share-2.svg"
+                Accessible.name: qsTranslate("PageStart", "Share")
+                onClicked: PageController.goToPage(PageEnum.PageShare)
+            }
+
+            IconButtonType {
+                icon.source: "qrc:/images/controls/plus.svg"
+                Accessible.name: qsTranslate("PageStart", "Add")
+                onClicked: PageController.goToPage(PageEnum.PageSetupWizardConfigSource)
+            }
         }
 
         model: ServersModel

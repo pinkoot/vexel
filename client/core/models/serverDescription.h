@@ -21,6 +21,7 @@ struct ServerDescription
 
     QString serverName;
     QString baseDescription;
+    QString protocolName;
     QString hostName;
 
     int configVersion = 0;

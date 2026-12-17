@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 import QtQuick.Shapes
 
 import Style 1.0
@@ -13,8 +14,8 @@ Button {
     property bool connected: ConnectionController.isConnected
     property bool inProgress: ConnectionController.isConnectionInProgress
 
-    implicitWidth: 190
-    implicitHeight: 190
+    implicitWidth: 238
+    implicitHeight: 238
 
     padding: 0
     hoverEnabled: true
@@ -33,19 +34,29 @@ Button {
         id: d
 
         readonly property real ringRadius: (Math.min(root.width, root.height) - 2) / 2
-        readonly property color ringColor: root.connected && !root.inProgress ? AmneziaStyle.color.accentLight
+        readonly property color ringColor: root.connected && !root.inProgress ? AmneziaStyle.color.connectRing
                                                                                : AmneziaStyle.color.borderEmphasis
         readonly property int glowMargin: 24
     }
 
     background: Item {
-        implicitWidth: 190
-        implicitHeight: 190
+        implicitWidth: 238
+        implicitHeight: 238
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 2
+            radius: width / 2
+            gradient: Gradient {
+                GradientStop { position: 0; color: root.connected ? AmneziaStyle.color.connectSurface : AmneziaStyle.color.bgSurface }
+                GradientStop { position: 1; color: AmneziaStyle.color.bgBase }
+            }
+        }
 
         Item {
             anchors.fill: parent
 
-            opacity: 0.1
+            opacity: root.connected ? 0.4 : 0.12
 
             Item {
                 id: diskSource
@@ -92,7 +103,8 @@ Button {
                 anchors.fill: parent
                 anchors.margins: -d.glowMargin
 
-                color: d.ringColor
+                color: root.connected || root.inProgress ? AmneziaStyle.color.connectGlow : AmneziaStyle.color.borderMedium
+                strokeWidth: 4
                 radius: d.ringRadius
                 startAngle: 100
                 sweepAngle: root.inProgress ? 160 : 360
@@ -109,7 +121,7 @@ Button {
                 ShapePath {
                     fillColor: AmneziaStyle.color.transparent
                     strokeColor: d.ringColor
-                    strokeWidth: 2
+                    strokeWidth: root.connected ? 3.5 : 2
                     capStyle: ShapePath.RoundCap
 
                     PathAngleArc {
@@ -139,19 +151,50 @@ Button {
         }
     }
 
-    contentItem: ButtonTextType {
-        text: root.text
+    contentItem: Item {
+        ColumnLayout {
+            anchors.centerIn: parent
+            width: Math.min(parent.width - 32, 200)
+            spacing: 12
 
-        color: root.connected && !root.inProgress ? AmneziaStyle.color.textAccent : AmneziaStyle.color.textPrimary
-        lineHeight: 30 + LanguageUiController.getLineHeightAppend()
-        font.pixelSize: 20
-        font.weight: 700
+            Shape {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.preferredWidth: 52
+                Layout.preferredHeight: 52
+                preferredRendererType: Shape.CurveRenderer
 
-        leftPadding: 16
-        rightPadding: 16
+                ShapePath {
+                    fillColor: AmneziaStyle.color.transparent
+                    strokeColor: AmneziaStyle.color.textPrimary
+                    strokeWidth: 3.5
+                    capStyle: ShapePath.RoundCap
 
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
+                    PathAngleArc { centerX: 26; centerY: 29; radiusX: 20; radiusY: 20; startAngle: -54; sweepAngle: 288 }
+                }
+
+                ShapePath {
+                    startX: 26
+                    startY: 4
+                    fillColor: AmneziaStyle.color.transparent
+                    strokeColor: AmneziaStyle.color.textPrimary
+                    strokeWidth: 3.5
+                    capStyle: ShapePath.RoundCap
+
+                    PathLine { x: 26; y: 23 }
+                }
+            }
+
+            ButtonTextType {
+                Layout.fillWidth: true
+                text: root.text
+                color: AmneziaStyle.color.textPrimary
+                lineHeight: 27 + LanguageUiController.getLineHeightAppend()
+                font.pixelSize: 19
+                font.weight: 700
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+            }
+        }
     }
 
     HoverHandler {

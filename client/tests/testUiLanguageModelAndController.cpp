@@ -63,18 +63,18 @@ private slots:
         QVERIFY2(translationsUpdatedSpy.count() == 2, "translationsUpdated signal should be emitted");
     }
 
-    void testUrl()
+    void testDocumentationUrl()
     {
-        m_coreController->m_languageUiController->changeLanguage(LanguageSettings::AvailableLanguageEnum::Russian);
-        QString siteRU = m_coreController->m_languageUiController->getCurrentSiteUrl("test_path");
-        QString docsRU = m_coreController->m_languageUiController->getCurrentDocsUrl("test_path");
+        auto *controller = m_coreController->m_languageUiController;
+        const QString documentation = QStringLiteral("file:///usr/share/doc/vexel-vpn/README.html");
 
-        m_coreController->m_languageUiController->changeLanguage(LanguageSettings::AvailableLanguageEnum::English);
-        QString siteEN = m_coreController->m_languageUiController->getCurrentSiteUrl("test_path");
-        QString docsEN = m_coreController->m_languageUiController->getCurrentDocsUrl("test_path");
+        controller->changeLanguage(LanguageSettings::AvailableLanguageEnum::Russian);
+        QCOMPARE(controller->getCurrentSiteUrl(), documentation);
+        QCOMPARE(controller->getCurrentDocsUrl(), documentation);
 
-        QVERIFY2(siteRU != siteEN, "site url's should not be same");
-        QVERIFY2(docsRU != docsEN, "docs url's should not be same");
+        controller->changeLanguage(LanguageSettings::AvailableLanguageEnum::English);
+        QCOMPARE(controller->getCurrentSiteUrl(), documentation);
+        QCOMPARE(controller->getCurrentDocsUrl(), documentation);
     }
 
     void testLineHeight()

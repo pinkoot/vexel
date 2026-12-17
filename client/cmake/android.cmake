@@ -49,11 +49,25 @@ set(SOURCES ${SOURCES}
 
 
 find_package(awg-android REQUIRED)
+if(VEXEL_ANDROID_TUNNEL_LIBRARY)
+    set(_android_tunnel_library "${VEXEL_ANDROID_TUNNEL_LIBRARY}")
+else()
+    set(_android_tunnel_library $<TARGET_FILE:amnezia::awg-android>)
+endif()
 set_property(TARGET ${PROJECT} APPEND PROPERTY QT_ANDROID_EXTRA_LIBS
-    $<TARGET_FILE:amnezia::awg-android>
+    ${_android_tunnel_library}
     ${AMNEZIA_ANDROID_LIBWG_PATH}
     ${AMNEZIA_ANDROID_LIBWG_QUICK_PATH}
 )
+
+if(VEXEL_ANDROID_SERVER_ENGINE)
+    set_source_files_properties("${VEXEL_ANDROID_SERVER_ENGINE}" PROPERTIES
+        QT_RESOURCE_ALIAS vexelwg-linux-amd64)
+    qt_add_resources(${PROJECT} "vexel-server-engine"
+        PREFIX "/server-engines"
+        FILES "${VEXEL_ANDROID_SERVER_ENGINE}")
+    target_compile_definitions(${PROJECT} PRIVATE VEXEL_ANDROID_HAS_SERVER_ENGINE)
+endif()
 
 find_package(amnezia-libxray REQUIRED)
 file(COPY ${AMNEZIA_LIBXRAY_PATH} DESTINATION ${CMAKE_CURRENT_SOURCE_DIR}/android/xray/libXray)

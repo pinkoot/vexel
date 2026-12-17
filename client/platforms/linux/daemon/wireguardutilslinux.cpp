@@ -59,7 +59,6 @@ void WireguardUtilsLinux::tunnelErrorOccurred(QProcess::ProcessError error) {
 }
 
 bool WireguardUtilsLinux::addInterface(const InterfaceConfig& config) {
-    Q_UNUSED(config);
     if (m_tunnel.state() != QProcess::NotRunning) {
         logger.warning() << "Unable to start: tunnel process already running";
         return false;
@@ -73,14 +72,21 @@ bool WireguardUtilsLinux::addInterface(const InterfaceConfig& config) {
     QProcessEnvironment pe = QProcessEnvironment::systemEnvironment();
     QString wgNameFile = wgRuntimeDir.filePath(QString(WG_INTERFACE) + ".sock");
     pe.insert("WG_TUN_NAME_FILE", wgNameFile);
+    if (config.m_vexelWg) {
+        pe.insert(QStringLiteral("VEXEL_WG_PROTOCOL"), QStringLiteral("1"));
+    } else {
+        pe.remove(QStringLiteral("VEXEL_WG_PROTOCOL"));
+    }
 #ifdef MZ_DEBUG
     pe.insert("LOG_LEVEL", "debug");
 #endif
     m_tunnel.setProcessEnvironment(pe);
 
     QDir appPath(QCoreApplication::applicationDirPath());
-    QStringList wgArgs = {"-f", "amn0"};
-    m_tunnel.start(appPath.filePath("amneziawg-go"), wgArgs);
+    QStringList wgArgs = {QStringLiteral("-f"), QString::fromLatin1(WG_INTERFACE)};
+    const QString executable = config.m_vexelWg ? QStringLiteral("vexelwg-linux-amd64")
+                                                : QStringLiteral("amneziawg-go");
+    m_tunnel.start(appPath.filePath(executable), wgArgs);
     if (!m_tunnel.waitForStarted(WG_TUN_PROC_TIMEOUT)) {
         logger.error() << "Unable to start tunnel process due to timeout";
         m_tunnel.kill();
@@ -474,19 +480,14 @@ QString WireguardUtilsLinux::waitForTunnelName(const QString& filename) {
     timeout.setSingleShot(true);
     timeout.start(WG_TUN_PROC_TIMEOUT);
 
-    QFile file(filename);
-
     while ((m_tunnel.state() == QProcess::Running) && timeout.isActive()) {
         QCoreApplication::processEvents(QEventLoop::AllEvents, 100);
-        QString ifname = "amn0";
 
         // Test-connect to the UAPI socket.
         QLocalSocket sock;
-        QDir wgRuntimeDir(WG_RUNTIME_DIR);
-        QString sockName = wgRuntimeDir.filePath(ifname + ".sock");
-        sock.connectToServer(sockName, QIODevice::ReadWrite);
+        sock.connectToServer(filename, QIODevice::ReadWrite);
         if (sock.waitForConnected(100)) {
-            return ifname;
+            return QString::fromLatin1(WG_INTERFACE);
         }
     }
 

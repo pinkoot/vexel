@@ -235,7 +235,7 @@ ProtocolConfig WireguardConfigurator::createConfig(const ServerCredentials &cred
 
     // The template lists every possible key, but each parameter is optional -
     // drop the lines whose value came out empty
-    static const QRegularExpression emptyValueLine(R"(^\s*\S+\s*=\s*$)");
+    static const QRegularExpression emptyValueLine(R"(^\s*(?:#\s*)?\S+\s*=\s*$)");
     auto configTemplateLines = config.split("\n");
     configTemplateLines.removeIf([](const QString &line) { return emptyValueLine.match(line).hasMatch(); });
     config = configTemplateLines.join("\n");

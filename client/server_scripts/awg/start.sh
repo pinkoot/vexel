@@ -9,7 +9,15 @@ echo "Container startup"
 awg-quick down /opt/amnezia/awg/awg0.conf
 
 # start daemons if configured
-if [ -f /opt/amnezia/awg/awg0.conf ]; then (awg-quick up /opt/amnezia/awg/awg0.conf); fi
+if [ -f /opt/amnezia/awg/awg0.conf ]; then
+    if grep -qx '# VexelWG = 1' /opt/amnezia/awg/awg0.conf; then
+        [ "${VEXEL_WG_PROTOCOL:-}" = 1 ] || exit 1
+        awg-quick up /opt/amnezia/awg/awg0.conf || exit 1
+    else
+        [ "${VEXEL_WG_PROTOCOL:-}" != 1 ] || exit 1
+        awg-quick up /opt/amnezia/awg/awg0.conf
+    fi
+fi
 
 # Allow traffic on the TUN interface.
 iptables -A INPUT -i awg0 -j ACCEPT

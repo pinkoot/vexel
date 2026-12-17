@@ -88,7 +88,7 @@ ColumnLayout {
         visible: root.outdatedWarningVisible
 
         variant: NotificationType.Warning
-        text: qsTr("AmneziaWG 2.0 is outdated and no longer supported. Continued use requires a fresh installation of the AmneziaWG 3.1 container.")
+        text: qsTr("This server uses an older WG configuration. Deploy a new server to use VexelWG.")
     }
 
     HomeInfoButton {

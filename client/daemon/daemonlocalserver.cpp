@@ -9,10 +9,11 @@
 #include <QLocalSocket>
 
 #include "daemonlocalserverconnection.h"
+#include "../../ipc/ipc.h"
 #include "leakdetector.h"
 #include "logger.h"
 
-#if defined(MZ_MACOS) || defined(MZ_LINUX)
+#if defined(MZ_MACOS)
 #  include <sys/stat.h>
 #  include <sys/types.h>
 #  include <unistd.h>
@@ -32,7 +33,9 @@ DaemonLocalServer::DaemonLocalServer(QObject* parent) : QObject(parent) {
 DaemonLocalServer::~DaemonLocalServer() { MZ_COUNT_DTOR(DaemonLocalServer); }
 
 bool DaemonLocalServer::initialize() {
+#ifndef Q_OS_WIN
   m_server.setSocketOptions(QLocalServer::WorldAccessOption);
+#endif
 
   QString path = daemonPath();
   logger.debug() << "Server path:" << path;
@@ -67,9 +70,10 @@ bool DaemonLocalServer::initialize() {
 
 QString DaemonLocalServer::daemonPath() const {
 #if defined(MZ_WINDOWS)
-  return "\\\\.\\pipe\\amneziavpn";
-#endif
-#if defined(MZ_MACOS) || defined(MZ_LINUX)
+  return "\\\\.\\pipe\\vexelvpn";
+#elif defined(MZ_LINUX)
+  return amnezia::getVpnDaemonSocketPath();
+#elif defined(MZ_MACOS)
   QDir dir("/var/run");
   if (!dir.exists()) {
     logger.warning() << "/var/run doesn't exist. Fallback /tmp.";

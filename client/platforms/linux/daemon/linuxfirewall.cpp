@@ -31,6 +31,7 @@
 // along with this file. If not, see <https://www.gnu.org/licenses/>.
 
 #include "linuxfirewall.h"
+#include "daemon/wireguardutils.h"
 #include "logger.h"
 #include "xray_defs.h"
 #include <QFileInfo>
@@ -50,6 +51,7 @@ const QString kCGroupId{"0x567"};
 const QString enabledKeyTemplate = "enabled:%1:%2";
 const QString disabledKeyTemplate = "disabled:%1:%2";
 const QString kVpnGroupName = BRAND_CODE "vpn";
+const QString kAllowWireGuardRule = QStringLiteral("-o %1 -j ACCEPT").arg(QString::fromLatin1(WG_INTERFACE));
 QHash<QString, LinuxFirewall::FilterCallbackFunc> anchorCallbacks;
 }
 
@@ -245,7 +247,7 @@ void LinuxFirewall::install()
                                                          });
 
     installAnchor(Both, QStringLiteral("200.allowVPN"), {
-                                                            QStringLiteral("-o amn0+ -j ACCEPT"),
+                                                            kAllowWireGuardRule,
                                                             QStringLiteral("-o tun0+ -j ACCEPT"),
                                                             QStringLiteral("-o tun2+ -j ACCEPT"),
                                                         });
@@ -352,7 +354,8 @@ void LinuxFirewall::uninstall()
 
 bool LinuxFirewall::isInstalled()
 {
-    return execute(QStringLiteral("iptables -C %1 -j %2 2> /dev/null").arg(kOutputChain, kRootChain)) == 0;
+    return execute(QStringLiteral("iptables -C %1 -j %2 2>/dev/null && iptables -C %3.200.allowVPN %4 2>/dev/null")
+                       .arg(kOutputChain, kRootChain, kAnchorName, kAllowWireGuardRule)) == 0;
 }
 
 void LinuxFirewall::enableAnchor(LinuxFirewall::IPVersion ip, const QString &anchor, const QString& tableName)
@@ -426,7 +429,7 @@ void LinuxFirewall::updateDNSServers(const QStringList& servers)
     const QString chain = QStringLiteral("%1.320.allowDNS").arg(kAnchorName);
     executeIptables(QStringLiteral("iptables"), {QStringLiteral("-F"), chain});
     const QStringList ifaces = {
-        QStringLiteral("amn0+"), QStringLiteral("tun0+"), QStringLiteral("tun2+")
+        QString::fromLatin1(WG_INTERFACE), QStringLiteral("tun0+"), QStringLiteral("tun2+")
     };
     for (const QString& server : servers) {
         for (const QString& iface : ifaces) {

@@ -11,9 +11,14 @@ endif()
 set(QT_CREATOR_SKIP_PACKAGE_MANAGER_SETUP ON CACHE BOOL "" FORCE)
 set(CMAKE_PROJECT_TOP_LEVEL_INCLUDES
     ${CMAKE_SOURCE_DIR}/cmake/platform_settings.cmake
-    ${CMAKE_SOURCE_DIR}/cmake/recipes_bootstrap.cmake
-    ${CMAKE_SOURCE_DIR}/cmake/conan_provider.cmake
     CACHE STRING "" FORCE)
+if(VEXEL_WINDOWS_DEPS_DIR)
+    list(PREPEND CMAKE_PREFIX_PATH "${VEXEL_WINDOWS_DEPS_DIR}")
+else()
+    list(APPEND CMAKE_PROJECT_TOP_LEVEL_INCLUDES
+        ${CMAKE_SOURCE_DIR}/cmake/recipes_bootstrap.cmake
+        ${CMAKE_SOURCE_DIR}/cmake/conan_provider.cmake)
+endif()
 
 project(${PROJECT} VERSION ${AMNEZIAVPN_VERSION}
         DESCRIPTION "AmneziaVPN"
@@ -82,6 +87,6 @@ if(NOT IOS AND NOT ANDROID AND NOT MACOS_NE)
     add_subdirectory(service)
 endif()
 
-if ((LINUX AND NOT ANDROID) OR (APPLE AND NOT IOS AND NOT MACOS_NE) OR (WIN32))
+if(NOT VEXEL_WINDOWS_DEPS_DIR AND ((LINUX AND NOT ANDROID) OR (APPLE AND NOT IOS AND NOT MACOS_NE) OR WIN32))
     include(${CMAKE_SOURCE_DIR}/cmake/CPack.cmake)
 endif()

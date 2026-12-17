@@ -41,6 +41,7 @@ struct AwgServerConfig {
     QString specialJunk3;
     QString specialJunk4;
     QString specialJunk5;
+    QString vexelWgVersion;
     QString headerProtectionKey;
     QString contentPaddingAddition;
     QString rekeyAfterTime;
@@ -90,6 +91,7 @@ struct AwgClientConfig {
     QString specialJunk3;
     QString specialJunk4;
     QString specialJunk5;
+    QString vexelWgVersion;
     QString headerProtectionKey;
     QString contentPaddingAddition;
     QString rekeyAfterTime;

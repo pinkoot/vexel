@@ -1,0 +1,30 @@
+--- a/api-android.go
++++ b/api-android.go
+@@ -74,7 +74,7 @@
+ 
+ //export awgTurnOn
+ func awgTurnOn(interfaceName string, tunFd int32, settings string) int32 {
+-	tag := cstring("AmneziaWG/" + interfaceName)
++	tag := cstring("Vexel/" + interfaceName)
+ 	logger := &device.Logger{
+ 		Verbosef: AndroidLogger{level: C.ANDROID_LOG_DEBUG, tag: tag}.Printf,
+ 		Errorf:   AndroidLogger{level: C.ANDROID_LOG_ERROR, tag: tag}.Printf,
+@@ -88,11 +88,16 @@
+ 	}
+ 
+ 	logger.Verbosef("Attaching to interface %v", name)
+-	device := device.NewDevice(tun, conn.NewStdNetBind(), logger)
++	settings, vexelWg := strings.CutPrefix(settings, "vexelwg=1\n")
++	newDevice := device.NewDevice
++	if vexelWg {
++		newDevice = device.NewVexelDevice
++	}
++	device := newDevice(tun, conn.NewStdNetBind(), logger)
+ 
+ 	err = device.IpcSet(settings)
+ 	if err != nil {
+-		unix.Close(int(tunFd))
++		device.Close()
+ 		logger.Errorf("IpcSet: %v", err)
+ 		return -1
+ 	}

@@ -30,23 +30,29 @@ ContainerConfig AwgInstaller::generateConfig(DockerContainer container, int port
     if (auto* awgConfig = config.getAwgProtocolConfig()) {
         generateAwgParameters(awgConfig->serverConfig);
         awgConfig->serverConfig.protocolVersion = protocols::awg::awgV3;
+#if (defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)) || defined(Q_OS_WIN) || defined(VEXEL_ANDROID_HAS_SERVER_ENGINE)
+        if (container == DockerContainer::Awg2) {
+            awgConfig->serverConfig.vexelWgVersion = QStringLiteral("1");
+        }
+#endif
     }
     return config;
 }
 
 void AwgInstaller::generateAwgParameters(AwgServerConfig &serverConfig)
 {
-    QString junkPacketCount = QString::number(QRandomGenerator::global()->bounded(4, 7));
-    QString junkPacketMinSize = QString::number(10);
-    QString junkPacketMaxSize = QString::number(50);
+    QString junkPacketCount = QString::number(QRandomGenerator::global()->bounded(6, 10));
+    QString junkPacketMinSize = QString::number(32);
+    QString junkPacketMaxSize = QString::number(96);
 
     serverConfig.junkPacketCount = junkPacketCount;
     serverConfig.junkPacketMinSize = junkPacketMinSize;
     serverConfig.junkPacketMaxSize = junkPacketMaxSize;
-    serverConfig.initPacketJunkSize = protocols::awg::defaultPadding;
-    serverConfig.responsePacketJunkSize = protocols::awg::defaultPadding;
-    serverConfig.cookieReplyPacketJunkSize = protocols::awg::defaultPadding;
-    serverConfig.transportPacketJunkSize = protocols::awg::defaultPadding;
+    const QString packetPrefixSize = QStringLiteral("16");
+    serverConfig.initPacketJunkSize = packetPrefixSize;
+    serverConfig.responsePacketJunkSize = packetPrefixSize;
+    serverConfig.cookieReplyPacketJunkSize = packetPrefixSize;
+    serverConfig.transportPacketJunkSize = packetPrefixSize;
 
     serverConfig.initPacketMagicHeader = protocols::awg::defaultInitPacketMagicHeader;
     serverConfig.responsePacketMagicHeader = protocols::awg::defaultResponsePacketMagicHeader;
@@ -120,6 +126,7 @@ ErrorCode AwgInstaller::extractConfigFromContainer(DockerContainer container, co
         awgConfig->serverConfig.cookieReplyPacketJunkSize = serverConfigMap.value(configKey::cookieReplyPacketJunkSize);
         awgConfig->serverConfig.transportPacketJunkSize = serverConfigMap.value(configKey::transportPacketJunkSize);
 
+        awgConfig->serverConfig.vexelWgVersion = serverConfigMap.value(QStringLiteral("# VexelWG"));
         awgConfig->serverConfig.headerProtectionKey = serverConfigMap.value(configKey::headerProtectionKey);
         awgConfig->serverConfig.contentPaddingAddition = serverConfigMap.value(configKey::contentPaddingAddition);
         awgConfig->serverConfig.rekeyAfterTime = serverConfigMap.value(configKey::rekeyAfterTime);

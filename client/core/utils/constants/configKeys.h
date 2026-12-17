@@ -96,6 +96,7 @@ namespace amnezia
         constexpr QLatin1String specialJunk4("I4");
         constexpr QLatin1String specialJunk5("I5");
 
+        constexpr QLatin1String vexelWgVersion("VexelWG");
         constexpr QLatin1String headerProtectionKey("HeaderProtectionKey");
         constexpr QLatin1String contentPaddingAddition("ContentPaddingAddition");
         constexpr QLatin1String rekeyAfterTime("RekeyAfterTime");
@@ -124,6 +125,7 @@ namespace amnezia
                      specialJunk3,
                      specialJunk4,
                      specialJunk5,
+                     vexelWgVersion,
                      headerProtectionKey,
                      contentPaddingAddition,
                      rekeyAfterTime,

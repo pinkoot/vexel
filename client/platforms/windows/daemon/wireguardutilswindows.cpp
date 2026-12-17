@@ -110,6 +110,10 @@ bool WireguardUtilsWindows::addInterface(const InterfaceConfig& config) {
     configString.truncate(peerStart);
   }
 
+  if (config.m_vexelWg) {
+    configString.insert(QStringLiteral("[Interface]\n").size(), QStringLiteral("# VexelWG = 1\n"));
+  }
+
   if (!m_tunnel.start(configString)) {
     logger.error() << "Failed to activate the tunnel service";
     return false;

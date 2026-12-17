@@ -107,7 +107,7 @@ PageType {
                 Layout.fillWidth: true
                 Layout.bottomMargin: -content.spacing
 
-                title: qsTr("AmneziaWG settings")
+                title: qsTr("VexelWG settings")
             }
 
             TextFieldType {

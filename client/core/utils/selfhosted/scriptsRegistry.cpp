@@ -237,6 +237,7 @@ amnezia::ScriptVars amnezia::genAwgVars(const ContainerConfig &containerConfig)
     if (auto* awgProtocolConfig = containerConfig.getAwgProtocolConfig()) {
         const AwgServerConfig& config = awgProtocolConfig->serverConfig;
         
+        vars.append({ { "$VEXEL_WG_VERSION", config.vexelWgVersion == QStringLiteral("1") ? QStringLiteral("1") : QString() } });
         vars.append({ { "$AWG_SUBNET_IP", config.subnetAddress.isEmpty() ? protocols::wireguard::defaultSubnetAddress : config.subnetAddress } });
         vars.append({ { "$WIREGUARD_SUBNET_CIDR", config.subnetCidr.isEmpty() ? protocols::wireguard::defaultSubnetCidr : config.subnetCidr } });
         vars.append({ { "$AWG_SERVER_PORT", config.port.isEmpty() ? protocols::awg::defaultPort : config.port } });

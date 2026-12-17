@@ -41,6 +41,7 @@ class Openvpn(ConanFile):
         self.requires("lz4/1.10.0", visible=False)
         self.requires("lzo/2.10", visible=False)
         if self.settings.os == "Linux":
+            self.requires("zlib/1.3.2", override=True)
             self.requires("libnl/3.9.0", visible=False)
             self.requires("libcap-ng/0.9.2", visible=False)
         if self._is_windows:

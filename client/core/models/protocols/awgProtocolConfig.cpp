@@ -132,6 +132,9 @@ QJsonObject AwgServerConfig::toJson() const
     obj[configKey::specialJunk4] = specialJunk4;
     obj[configKey::specialJunk5] = specialJunk5;
     
+    if (!vexelWgVersion.isEmpty()) {
+        obj[configKey::vexelWgVersion] = vexelWgVersion;
+    }
     if (!headerProtectionKey.isEmpty()) {
         obj[configKey::headerProtectionKey] = headerProtectionKey;
     }
@@ -198,6 +201,7 @@ AwgServerConfig AwgServerConfig::fromJson(const QJsonObject& json)
     config.specialJunk4 = json.value(configKey::specialJunk4).toString();
     config.specialJunk5 = json.value(configKey::specialJunk5).toString();
 
+    config.vexelWgVersion = json.value(configKey::vexelWgVersion).toString();
     config.headerProtectionKey = json.value(configKey::headerProtectionKey).toString();
     config.contentPaddingAddition = json.value(configKey::contentPaddingAddition).toString();
     config.rekeyAfterTime = json.value(configKey::rekeyAfterTime).toString();
@@ -316,6 +320,9 @@ QJsonObject AwgClientConfig::toJson() const
         obj[configKey::specialJunk5] = specialJunk5;
     }
 
+    if (!vexelWgVersion.isEmpty()) {
+        obj[configKey::vexelWgVersion] = vexelWgVersion;
+    }
     if (!headerProtectionKey.isEmpty()) {
         obj[configKey::headerProtectionKey] = headerProtectionKey;
     }
@@ -397,6 +404,7 @@ AwgClientConfig AwgClientConfig::fromJson(const QJsonObject& json)
     config.specialJunk4 = json.value(configKey::specialJunk4).toString();
     config.specialJunk5 = json.value(configKey::specialJunk5).toString();
 
+    config.vexelWgVersion = json.value(configKey::vexelWgVersion).toString();
     config.headerProtectionKey = json.value(configKey::headerProtectionKey).toString();
     config.contentPaddingAddition = json.value(configKey::contentPaddingAddition).toString();
     config.rekeyAfterTime = json.value(configKey::rekeyAfterTime).toString();
@@ -493,6 +501,7 @@ bool AwgServerConfig::hasEqualServerSettings(const AwgServerConfig& other) const
         specialJunk5 != other.specialJunk5 ||
         cookieReplyPacketJunkSize != other.cookieReplyPacketJunkSize ||
         transportPacketJunkSize != other.transportPacketJunkSize ||
+        vexelWgVersion != other.vexelWgVersion ||
         headerProtectionKey != other.headerProtectionKey ||
         contentPaddingAddition != other.contentPaddingAddition ||
         rekeyAfterTime != other.rekeyAfterTime || rekeyTimeout != other.rekeyTimeout ||
